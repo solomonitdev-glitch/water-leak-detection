@@ -1,6 +1,6 @@
 # Software Development Blueprint
 
-> Planning baseline. Read `decisions/0001-baseline-clarifications.md` first: dependency versions remain unverified and hardware availability is not software capability.
+> Historical planning source, retained for provenance only. The [topic documentation](01-project-definition.md), [OpenAPI contract](05-api.yaml), [dependency ledger](dependencies.md) and accepted [ADR 0001](decisions/0001-baseline-clarifications.md) supersede this narrative. Its Spring Boot version/support assertion and example master prompt are unverified historical statements, not build instructions. HTTP links resembling local filenames below are preserved import artefacts, not the current documentation index.
 
 **Status: pre-implementation software blueprint, version 1.0.** This document specifies what to build before application generation. It does not claim that software has been implemented or tested.
 
