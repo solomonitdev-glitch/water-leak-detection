@@ -21,8 +21,8 @@ Only files below exist in this baseline. Application paths in the historical blu
 | `docs/08-test-plan.md` | Planned acceptance scenarios and FR/NFR traceability; no application tests |
 | `docs/09-setup-and-operations.md` | Current environment, future configuration, outbox and restore plan |
 | `docs/10-hardware-integration.md` | Simulator/ESP32 contract boundary and unperformed physical experiments |
-| `docs/dependencies.md` | Dated BLOCKED release verification ledger and official destinations |
-| `docs/known-limitations.md` | Unverified versions, tooling, timing and physical limitations |
+| `docs/dependencies.md` | Dated exact release/BOM observations, integrity evidence and remaining approval gates |
+| `docs/known-limitations.md` | Remaining dependency/policy, timing and physical limitations |
 | `docs/verification-000.md` | Task 000 check commands, outcomes and limits |
 | `docs/progress.md` | Actual completed documentation and remaining gates |
 | `docs/file-map.md` | Complete current inventory; no planned application files presented as existing |

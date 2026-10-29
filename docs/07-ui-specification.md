@@ -1,6 +1,6 @@
 # UI specification
 
-Vanilla HTML/CSS/JS ES modules; locally pinned chart/STOMP assets pending verification. Browser displays server calculations, quality and event state; it never runs a second detector. [Permission matrix](02-requirements.md) and [API](05-api.yaml) govern all actions; hiding controls is not authorisation.
+Vanilla HTML/CSS/JS ES modules; [verified browser pins](dependencies.md): Chart.js 4.6.1 and @stomp/stompjs 7.5.0. Use the local Chart UMD bundle before app-owned ES modules (raw Chart ESM needs bare dependency resolution), and vendor the complete STOMP esm6 tree with native WebSocket. Keep package licenses and verified asset hashes; no runtime CDN or Node build is required. Browser displays server calculations, quality and event state; it never runs a second detector. [Permission matrix](02-requirements.md) and [API](05-api.yaml) govern all actions; hiding controls is not authorisation.
 
 ## Layout and common states
 

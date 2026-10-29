@@ -1,9 +1,9 @@
 # Known limitations
 
 - Documentation only; contracts are design decisions, not implemented or runtime-tested behaviour.
-- Proxy connection failure blocks official dependency/support/artifact verification; exact pins remain BLOCKED in [ledger](dependencies.md).
-- Full OpenAPI conformance validation requires a suitable validator; parsing/ref/schema checks alone do not establish it.
-- No application, MySQL integration, live UI, simulator, notification or performance checks exist yet.
+- Official documentation-host policy denials block full backend support/compatibility approval and exact MySQL patch selection. Browser releases and backend artifact/BOM observations are verified in the [ledger](dependencies.md); they are not all approved foundation pins.
+- OpenAPI 3.0.3 passes full conformance validation with openapi-spec-validator 0.7.2; this does not execute service rules, security or integration behaviour.
+- No application, MySQL integration, live UI, simulator, notification or performance checks exist yet. GitHub API access is currently denied by destination policy; Git read access does not prove API authorisation.
 - One physical sensor only; paired accuracy, calibration, operating range and thresholds await experiments. Simulation is not physical evidence.
 - Whole-interval reporting excludes partial boundaries; coverage explains the omitted time. Arbitrary interval durations may not form an exact detection window.
 - Untrusted acquisition time cannot enter authoritative temporal reports/live detection; availability depends on validated clock evidence.

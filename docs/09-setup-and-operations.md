@@ -4,7 +4,7 @@
 
 Documentation only. No pom.xml, wrapper, migrations, application, simulator or runnable dashboard exists. Git/Python 3 support document inspection; PyYAML/jsonschema were available for task 000 checks. Use existing /workspace/water-leak-detection checkout in this isolated environment; do not create a worktree unless explicitly requested. Read AGENTS.md and accepted ADRs. Do not treat future commands as tested startup steps.
 
-On 2026-10-29, git ls-remote origin HEAD failed connecting to proxy:8080. Environment reported running/enforced policy, but command connectivity failed. Keep inherited proxy/CA/TLS verification. Repair environment proxy, then retry official dependency checks in [dependencies](dependencies.md). No token requested; no secrets required for offline documentation. Do not replace failure with guessed release pins.
+On 2026-10-29, the default command sandbox reported proxy connection failure, but the same read-only Git command succeeded with supported approved execution outside that sandbox. Keep inherited proxy/CA/TLS verification and use that approval mechanism when required; never bypass a denied approval. Maven/npm/PyPI reads also work. Separate official documentation and GitHub API requests returned destination-policy CONNECT 403; required domain additions are saved in the environment draft, not applied/published. See [dependencies](dependencies.md) for partial verified evidence and remaining support/compatibility gates. No proxy repair or duplicate credentials are justified by the original sandbox error.
 
 ## Future foundation prerequisites (not installed/verified by task 000)
 

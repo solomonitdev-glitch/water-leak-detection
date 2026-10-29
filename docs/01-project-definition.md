@@ -8,7 +8,7 @@ A local-first academic prototype monitors one laboratory pipe section using pair
 
 Only one physical sensor is currently available. Develop with two simulated channels; physical comparison needs a second suitable sensor and experiments. Synthetic calibration and thresholds are demonstration inputs, not accuracy evidence.
 
-Fixed direction: Java 17, compatible supported Spring Boot, Maven Wrapper, MySQL 8.4 LTS, Flyway, session/CSRF security, vanilla HTML/CSS/JS modules, locally served Chart.js and STOMP client, Telegram outbox, external Python standard-library simulator. Exact releases remain BLOCKED pending verification.
+Fixed direction: Java 17, compatible supported Spring Boot, Maven Wrapper, MySQL 8.4 LTS, Flyway, session/CSRF security, vanilla HTML/CSS/JS modules, locally served Chart.js and STOMP client, Telegram outbox, external Python standard-library simulator. Exact browser pins and backend artifact observations are recorded in the dependency ledger; full foundation support/compatibility approval remains BLOCKED.
 
 Excluded: pressure sensing, Gmail/email, required paid SMS, ML, exact leak diagnosis, automatic pump/valve controls, public signup, React/Vue, JWT, MQTT, microservices and message brokers.
 
