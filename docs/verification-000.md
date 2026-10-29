@@ -8,6 +8,8 @@ The initial default-sandbox `git ls-remote origin HEAD` returned exit 128 with a
 
 Inherited proxy/credentials/CA trust remained unchanged and TLS verification enabled. Official Maven Central, npm and PyPI requests succeeded through approved network execution; separate required documentation-host and GitHub API requests returned CONNECT 403. Those denied requests were not bypassed. Narrow domain additions are saved in the current environment draft; they are not an applied/published runtime policy. GitHub CLI's failed authentication-status check while API access is denied does not prove a proxy-backed credential is missing or invalid. No new token was requested.
 
+Remote delivery: `git push --set-upstream origin work` succeeded, retaining both Task 000 documentation commits on the remote working branch. The subsequent approved `gh pr create --repo solomonitdev-glitch/water-leak-detection --base main --head work --draft --body-file ...` exited 1 with `Post "https://api.github.com/graphql": Forbidden`. No PR was created or merged; retry only after supported API policy/access changes. The PR description is preserved outside the checkout.
+
 ## Full OpenAPI conformance: PASS
 
 Compatible tooling: Python **3.12.14**, **openapi-spec-validator 0.7.2**, **openapi-schema-validator 0.6.3**, PyYAML **6.0.3**, jsonschema **4.26.0**. The isolated validator environment is outside the checkout; no product dependency declarations or lockfiles were created. The official [PyPI release](https://pypi.org/project/openapi-spec-validator/0.7.2/) was installed over verified TLS; downloaded validator wheel SHA256: `4bbdc0894ec85f1d1bea1d6d9c8b2c3c8d7ccaa13577ef40da9c006c9fd0eb60`.
