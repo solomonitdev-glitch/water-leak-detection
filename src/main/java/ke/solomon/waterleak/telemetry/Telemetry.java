@@ -118,6 +118,9 @@ public class Telemetry {
         trusted =
             clockConsistent(before, sample, acquisition, uncertainty)
                 && clockConsistent(after, sample, acquisition, uncertainty);
+      if (trusted && db.count("SELECT COUNT(*) FROM telemetry_samples WHERE device_id=? AND acquisition_start<? AND acquisition_end>?",did,Timestamp.from(acquisition),Timestamp.from(acquisition.minusMillis(end-start)))>0) {
+        trusted=false; // Never give overlapping acquisition intervals authoritative report placement.
+      }
       boolean old =
           mode.equals("BACKLOG")
               || !Objects.equals(section.get("active_device_id"), device.get("id"))
@@ -289,6 +292,7 @@ public class Telemetry {
               "result_json",
               db.json(result)));
       if (classification.equals("LIVE")) {
+        db.update("UPDATE devices SET last_received_at=? WHERE id=?",Timestamp.from(received),did);
         db.update(
             "UPDATE device_boots SET live_sequence=?,live_end_ms=? WHERE device_id=? AND boot_id=?",
             seq,

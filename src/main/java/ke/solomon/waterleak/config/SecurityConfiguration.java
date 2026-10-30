@@ -16,7 +16,6 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.*;
 import org.springframework.security.web.access.intercept.AuthorizationFilter;
-import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 @Configuration
@@ -75,7 +74,7 @@ public class SecurityConfiguration {
   @Bean
   @Order(2)
   SecurityFilterChain browser(HttpSecurity http, Accounts accounts) throws Exception {
-    return http.csrf(c -> c.csrfTokenRequestHandler(new CsrfTokenRequestAttributeHandler()))
+    return http.csrf(org.springframework.security.config.Customizer.withDefaults())
         .requestCache(c -> c.disable())
         .formLogin(c -> c.disable())
         .httpBasic(c -> c.disable())

@@ -4,7 +4,7 @@ Software-first IoT water-loss monitoring prototype using Spring Boot, MySQL, an 
 
 ## Current status
 
-Backend foundation implementation is now available for review: Maven build, Spring Boot, Flyway, restricted health endpoints and guarded MySQL tests. Compilation/packaging and real-MySQL migration/restart/schema-drift/health/outage CI checks pass. Windows and restore verification remain incomplete. No dashboard or hardware accuracy claim yet. See [quickstart](docs/foundation-quickstart.md) and [verification](docs/verification-001.md).
+The software now includes session roles, device administration, strict paired ingestion, calculations, durable detection/alerts, history/reports, notification jobs, an external simulator and a same-origin dashboard. Core backend CI and isolated restore checks pass; final live-browser/system acceptance is in progress. See [acceptance evidence](docs/verification-software.md), [runbook](docs/runbook.md) and [how it connects](docs/system-guide.md). No hardware accuracy, live Telegram delivery or deployed user installation is claimed.
 
 The software models two flow channels. Only one physical sensor is currently available; inlet/outlet physical comparison still requires a second suitable sensor. Use explicitly labelled simulated data until then.
 
