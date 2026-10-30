@@ -34,3 +34,7 @@ Record command, environment/tool versions, selected target, test counts, expecte
 ## Foundation implementation traceability — 2026-10-30
 
 OPS-01 and NFR-05/06: `FoundationIT` covers migrate/validate, retained migration and metadata across two starts. CI outage step covers readiness/liveness separation. NFR-03: integration checks deny unrelated routes and hide health details; full SEC-01 identity/CSRF/role behaviour remains unimplemented. Real-MySQL CI run 41022064103 passed two tests with zero failures/errors/skips, including schema drift/repaired-schema startup; separate outage step passed. See verification-001. Backup/restore, interrupted transaction rollback and Windows execution remain incomplete.
+
+## Implemented acceptance evidence
+
+See [requirements-to-implementation mapping](requirements-implementation.md) and [software acceptance](verification-software.md). Current baseline has 11 passing Java unit tests, 4 passing real-MySQL integration tests, 2 passing generator tests, real-browser/STOMP/responsive/keyboard checks, guarded restore, outage probes and Windows build checks. Planned cases above remain the broader review catalogue; passing the selected suites does not assert exhaustive coverage of every race, physical scenario or manual audit.

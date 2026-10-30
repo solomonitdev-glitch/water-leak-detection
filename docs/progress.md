@@ -1,5 +1,31 @@
 # Progress
 
+## Current software handover — 2026-10-30
+
+The laboratory software is implemented and its automated acceptance run is green: [run 41030699953](https://github.com/solomonitdev-glitch/water-leak-detection/actions/runs/41030699953), code commit `1634578`. Eleven Java unit tests, four real-MySQL integration tests, two simulator tests, browser/STOMP/five-session delivery, responsive navigation, keyboard smoke, asset/contract checks, isolated restore and database-outage probes passed; Windows wrapper/unit verification also passed. No tests were silently skipped in the selected suites.
+
+| Stage | Status | Why it was necessary |
+| --- | --- | --- |
+| Requirements, design and contracts | DOCUMENTED | Define source, timing, permissions, calculations and exclusions before implementation |
+| Foundation and migrations | IMPLEMENTED / VERIFIED | Reproducible startup, real MySQL and schema validation |
+| Accounts and roles | IMPLEMENTED / VERIFIED | Attribute actions, protect sessions and revoke access |
+| Device registry and versions | IMPLEMENTED / VERIFIED | Separate device keys, source identity and immutable provenance |
+| Transactional paired ingestion | IMPLEMENTED / VERIFIED | Reject invalid/conflicting batches and make exact retries harmless |
+| Calculations, coverage and reports | IMPLEMENTED / VERIFIED | Explain signed volumes and missing/boundary data without zero filling |
+| Detection and alert lifecycle | IMPLEMENTED / VERIFIED CORE | Fresh continuous evidence, persistence/hysteresis, separate acknowledgement and restart-safe uncertainty |
+| Durable notifications | IMPLEMENTED / VERIFIED FAKE + POLICY | Keep provider failure outside ingestion and retain bounded retry state |
+| Dashboard and STOMP | IMPLEMENTED / VERIFIED | Show committed backend results, role controls, source/quality and reconnect watermarks |
+| External simulator | IMPLEMENTED / VERIFIED GENERATOR + CORE API FLOW | Exercise paired input through the actual device endpoint without claiming physical accuracy |
+| Reproducibility and handover | DOCUMENTED / VERIFIED CI | Windows build, Linux runtime, restore, operating guide and module map |
+| Actual user-machine installation | NOT YET DONE | Requires the user's local Java/MySQL environment and private credentials |
+| Actual Telegram delivery | NOT YET DONE | Requires private bot/destination configuration and a deliberate live test |
+| Physical rig, firmware and calibration | NOT YET DONE | Exact board/wiring, second sensor and experiments still required |
+| Public deployment / PR merge | NOT DONE | Neither was authorised by this implementation task |
+
+[Runbook](runbook.md), [system connections](system-guide.md), [requirement evidence](requirements-implementation.md), [verification](verification-software.md) and [file map](file-map.md) are the handover. The Notion Progress section contains chronological steps and reasons. Existing documentation PR #2 is preserved; expanded draft PR #3 contains the implementation. The attached cloud executor later became unavailable; connector edits and independent CI continued without deleting/recreating it.
+
+## Historical checkpoints
+
 Task 000 documentation continued for review on **2026-10-29** on branch `work`, preserving prior commit `2b40f02`. No task 001 implementation begun.
 
 | Item | Status | Evidence |

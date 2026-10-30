@@ -1,5 +1,13 @@
 # Setup and operations
 
+## Current executable software
+
+Use the [runbook](runbook.md) for first-admin bootstrap, MySQL setup, simulator/device configuration, demonstration, private Telegram settings, tests and backup/restore. [System guide](system-guide.md) explains connections; [verification](verification-software.md) distinguishes CI acceptance from user-machine/hardware checks. The scheduler uses separate capacity so provider waits do not hold the freshness/session schedules.
+
+## Historical onboarding and planned operating detail
+
+The following records the earlier documentation-stage state and its operating decisions; references to absent application files describe that earlier point, not today's checkout.
+
 ## Current repository
 
 Documentation only. No pom.xml, wrapper, migrations, application, simulator or runnable dashboard exists. Git/Python 3 support document inspection; PyYAML/jsonschema were available for task 000 checks. Use existing /workspace/water-leak-detection checkout in this isolated environment; do not create a worktree unless explicitly requested. Read AGENTS.md and accepted ADRs. Do not treat future commands as tested startup steps.

@@ -1,24 +1,41 @@
 # Software acceptance record
 
-Updated 2026-10-30. Implementation is under review; do not equate this record with physical calibration or a deployed installation.
+Updated 2026-10-30. Scope: laboratory software and synthetic input. No physical accuracy or live deployment claim.
 
-| Check | Current evidence |
+## Accepted baseline
+
+[CI run 41030699953](https://github.com/solomonitdev-glitch/water-leak-detection/actions/runs/41030699953) passed at code commit `1634578452211fcb857729e6e0168c5beb5a1f75`. Earlier full run 41029688668 also passed. The final handover edit adds current documentation and rejects blank private Telegram configuration; its own PR checks remain separately observable.
+
+| Check | Observed result |
 | --- | --- |
-| Java foundation | Earlier CI 41022064103: migration/restart/health/schema-drift/outage passed |
-| Core integrated backend | CI 41025836798: four pure tests and three real-MySQL tests passed, plus outage step |
-| Expanded transactions/contracts | CI 41026558937 and 41027173267: integration passed; atomic rollback, source mismatch and unknown-field checks added |
-| Simulator | Two deterministic generator tests pass locally and in CI |
-| Browser assets/contract drift | Package integrity verified; local asset SHA256s and generated request metadata checks pass |
-| Isolated backup/restore | Passed in CI 41026558937 and 41027173267; table counts and result/sample references checked |
-| Windows wrapper and Java tests | Passed in CI 41027173267 under observed available Temurin 17.0.20+8 |
-| Real browser/complete STOMP | IN PROGRESS: browser login renders, live connection check identified a repeated disconnect; direct handshake and session checks added, no passing claim yet |
-| Provider failure policy | Seven local unit tests pass, including safe Telegram permanent/transient/429/transport handling; no real message sent |
-| 1 Hz, five-browser latency | Test added; NOT YET MEASURED |
-| Visual/keyboard/mobile review | Screenshots/checks requested in CI; NOT YET ACCEPTED |
-| Full simulator scenario matrix | Generator and core loss/recovery/retry exercised; extended outage/restart/backlog cases still being expanded |
-| Windows + MySQL installation | NOT YET DONE; compilation is not database-runtime evidence |
-| Physical rig/calibration | NOT YET DONE: second sensor, board confirmation, assembly and measured thresholds remain |
-| Actual Telegram delivery | NOT YET DONE: requires privately configured destination and explicit live mode |
-| Public deployment/user installation | NOT YET DONE; reproducible runbook supplied, no live deployment claimed |
+| Java unit suites | 11 passed, 0 failures/errors/skips: arithmetic/coverage/CSV, request bounds/origin, Telegram provider policy |
+| Real MySQL 8.4.13 suites | 4 passed, 0 failures/errors/skips: foundation restart/schema rejection; HTTP/session/CSRF/roles/device/ingestion/detection/recovery/report flow; durable episode and expired-job recovery |
+| Python simulator | 2 deterministic generator tests pass; browser test uses real authenticated counter submission |
+| Browser flow | Chromium login, authenticated STOMP CONNECT, five live sessions, navigation, logout and screenshots pass |
+| Responsive/keyboard | 1280, 800 and 375 px overflow checks and keyboard-focus smoke pass |
+| Software latency example | Run 41029688668: five 1 Hz acquisitions reached all five sessions in 404, 347, 339, 347, 350 ms; this CI fixture is not a hardware/general performance guarantee |
+| Backup/restore | Separate guarded restore database; counts for domain/migration tables and measurement/sample references match |
+| Database outage | Packaged app readiness becomes 503 while liveness remains 200 |
+| Windows | PowerShell Maven Wrapper, Java unit and simulator checks pass under Temurin 17.0.20+8 |
+| Linux runtime | Temurin 17.0.21+9, Boot 4.1.2, Maven 3.9.16 and MySQL 8.4.13 acceptance |
+| Contract/assets/docs | Generated schema metadata equals OpenAPI; local vendor SHA256s and Markdown targets resolve |
 
-Expected missing-schema errors in the negative foundation test are deliberate. Earlier failed runs are retained in GitHub history: the obsolete HTTP status assertion and proxied JDBC field access were corrected. Browser CSP test code was corrected without disabling CSP. Final acceptance must cite the exact successful code commit and run, with any remaining limits.
+Evidence XML, screenshots, restore checksum and CI application log are attached to each run. Artifacts expire after seven days; tests/source remain in Git. No manual visual/screen-reader audit is claimed.
+
+## Interpreting the tests
+
+Assertions cover normal and sustained discrepancy, recovery distinct from acknowledgement, exact retry/conflict, whole-batch rollback, registry/source authority, unknown fields, scalar/body bounds, real migration restart, missing-schema rejection, expired leases/attempt budget and persistence of unresolved alerts with fresh timers after restart. Shorter synthetic timing is used in integration fixtures to test state transitions without making a hardware timing claim.
+
+The simulator supplies normal/loss/recovery/transient/offline/gap/retry/reboot/backlog modes. Generator and core device/API flow are verified; this is not a claim that every extended scenario combination or every adversarial race has been exhaustively tested. Full OpenAPI document validation passed in task 000; request metadata drift is checked in current CI. A manual requirement review remains part of PR review.
+
+Expected missing-column errors belong to the negative schema test. Failed development runs identified an obsolete status assertion, proxy-field access, mismatched masked CSRF, a browser-context test setup issue and tablet overflow; each was corrected and rerun. CSP, CSRF, Flyway and TLS validation were retained.
+
+## Still incomplete
+
+- Actual Windows/MySQL installation and user's local demonstration.
+- Actual Telegram destination delivery with private credentials; tests use fake transport/provider outcomes.
+- Physical board confirmation, second sensor, rig/firmware/wiring, measured factors/tolerances and experiments.
+- Public/production deployment, full security/accessibility audit and exhaustive stress/chaos testing.
+- PR review/merge and academic-report alignment.
+
+These are explicit boundaries, not completed work. See [requirement mapping](requirements-implementation.md), [runbook](runbook.md) and [hardware integration](10-hardware-integration.md).

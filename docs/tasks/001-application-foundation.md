@@ -1,6 +1,6 @@
 # Task 001 — Application foundation (not started)
 
-Status: IN PROGRESS following explicit user software takeover on 2026-10-30. See ADR 0002 and verification-001. Build, migration/restart/health/outage and schema-drift checks pass in real-MySQL CI run 41022064103. Windows execution and backup/restore verification remain incomplete.
+Status: IMPLEMENTED and core CI acceptance PASS. Foundation, schema rejection, restart, health/outage and isolated restore checks pass. Windows wrapper/unit verification passes; a Windows/MySQL user installation remains incomplete. Later authorised stages are governed by ADR 0003 and the software verification record.
 
 ## Prerequisites
 

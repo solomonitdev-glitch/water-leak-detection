@@ -1,17 +1,21 @@
-# Known limitations
+# Current limitations and remaining acceptance
 
-- Documentation only; contracts are design decisions, not implemented or runtime-tested behaviour.
-- Official documentation-host policy denials block full backend support/compatibility approval and exact MySQL patch selection. Browser releases and backend artifact/BOM observations are verified in the [ledger](dependencies.md); they are not all approved foundation pins.
-- OpenAPI 3.0.3 passes full conformance validation with openapi-spec-validator 0.7.2; this does not execute service rules, security or integration behaviour.
-- No application, MySQL integration, live UI, simulator, notification or performance checks exist yet. GitHub API access is currently denied by destination policy; Git read access does not prove API authorisation.
-- One physical sensor only; paired accuracy, calibration, operating range and thresholds await experiments. Simulation is not physical evidence.
-- Whole-interval reporting excludes partial boundaries; coverage explains the omitted time. Arbitrary interval durations may not form an exact detection window.
-- Untrusted acquisition time cannot enter authoritative temporal reports/live detection; availability depends on validated clock evidence.
-- Telegram submission can duplicate after provider-acceptance crash; outbox does not promise exactly-once external delivery.
+The laboratory software is implemented and has passing automated acceptance evidence in [verification](verification-software.md). This does not make the physical prototype or a deployed installation complete.
 
-- Source activation detaches unresolved prior-source alerts with quality unknown; new-source measurements cannot resolve them. They remain historical unresolved investigations, not measured recoveries.
+| Item | Status and consequence |
+| --- | --- |
+| Hardware | One owned flow sensor cannot supply two physical measurement points. Board/model, safe wiring, second sensor, rig and calibration remain incomplete. |
+| Physical conclusions | No measured sensor accuracy, validated physical thresholds, confirmed-leak diagnosis, exact location or utility-scale claim. |
+| Firmware | The authenticated paired-counter contract is implemented; board-specific firmware and physical tests still need confirmed hardware. |
+| Telegram | Fake jobs/provider-policy tests pass. Actual delivery needs private bot/chat configuration and explicit live mode; accepted does not mean read and crashes can duplicate external delivery. |
+| User deployment | CI is not installation on the user's machine. Local MySQL setup and private credentials are described in the runbook. |
+| Windows | Wrapper/unit/simulator checks pass. A complete Windows/MySQL runtime trial is not claimed. |
+| Flyway/MySQL support | Actual 8.4.13 integration passes. Redgate's public verified list omits 8.4; no vendor-certification/commercial-support claim. |
+| Fragmented reporting | Whole intervals only; many independent gaps may require a smaller query. No boundary interpolation or invented whole-period totals. |
+| Source switching | Detached unresolved old-source alerts remain investigations; new-source recovery cannot close them. |
+| Low/zero flow | Zero pulses do not distinguish no flow from sensor failure. Minimum-range/configuration quality gates remain visible. |
+| Verification depth | Automated responsive/keyboard/browser tests pass; no manual full accessibility audit, exhaustive race/stress proof or production penetration test. |
+| Cloud editor | Original editor/domain-draft issue was not repaired. The attached executor later became unavailable; GitHub/Notion and CI supplied independent continuity. |
+| Review and academic work | PRs remain unmerged; report chapters, physical results and final academic acceptance are separate. |
 
-
-## Current foundation checkpoint
-
-Backend code now exists but is not the full application. Compilation and packaging pass; actual MySQL migration/restart/outage checks passed in CI run 41021679380. Schema-drift rejection/restoration also passed in CI run 41022064103. Local server startup is blocked by Unix socket policy. Windows commands are untested. Flyway's public verified-version list omits MySQL 8.4; do not claim vendor certification. Dashboard, accounts, telemetry, detector, reports, simulator, Telegram and physical validation remain unimplemented. See verification-001 and ADR 0002.
+Pressure/moisture sensors, Gmail, paid SMS requirements, ML and automatic controls remain excluded. See [progress](progress.md) for dated reasons and actual evidence.

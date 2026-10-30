@@ -1,6 +1,6 @@
 # Measurement, reporting and detection rules
 
-[Architecture](03-architecture.md) owns ingestion/time classification; [API](05-api.yaml) owns scalar wire bounds. All arithmetic is backend-authoritative. No application checks have run.
+[Architecture](03-architecture.md) owns ingestion/time classification; [API](05-api.yaml) owns scalar wire bounds. All arithmetic is backend-authoritative. Core calculation, state-transition, coverage and durability checks now pass; see [implementation evidence](verification-software.md).
 
 ## Arithmetic and quality
 

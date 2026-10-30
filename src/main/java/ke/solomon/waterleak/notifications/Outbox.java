@@ -38,8 +38,8 @@ public class Outbox {
 
   private boolean configured() {
     return Boolean.parseBoolean(env.getProperty("NOTIFICATIONS_ENABLED", "false"))
-        && env.getProperty("TELEGRAM_BOT_TOKEN") != null
-        && env.getProperty("TELEGRAM_CHAT_ID") != null;
+        && org.springframework.util.StringUtils.hasText(env.getProperty("TELEGRAM_BOT_TOKEN"))
+        && org.springframework.util.StringUtils.hasText(env.getProperty("TELEGRAM_CHAT_ID"));
   }
 
   public Map<String, Object> settings() {
