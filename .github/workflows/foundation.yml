@@ -42,8 +42,10 @@ jobs:
       - name: Install browser test tools
         run: |
           python3 -m venv /tmp/waterline-browser-tests
-          /tmp/waterline-browser-tests/bin/pip install playwright==1.64.1
+          /tmp/waterline-browser-tests/bin/pip install playwright==1.64.1 PyYAML==6.0.3
           /tmp/waterline-browser-tests/bin/playwright install --with-deps chromium
+      - name: Contract and asset drift checks
+        run: /tmp/waterline-browser-tests/bin/python scripts/check_contract.py
       - name: Isolated backup and restore
         env:
           MYSQL_SERVICE_ID: ${{ job.services.mysql.id }}
@@ -87,7 +89,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17.0.21+9'
+          java-version: '17.0.20+8'
       - name: PowerShell wrapper, Java unit tests and simulator
         shell: pwsh
         run: |

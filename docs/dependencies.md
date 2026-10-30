@@ -94,3 +94,9 @@ This section updates the historical blocked rows above; it does not certify unru
 | CI | Official [checkout](https://github.com/actions/checkout) v6 and [setup-java](https://github.com/actions/setup-java) v5 on Ubuntu 24.04, official mysql:8.4.13 service | PASS: CI run 41022064103 |
 
 Boot BOM resolved Framework 7.0.10, Flyway 12.4.0 and Connector/J 9.7.0 in this build. No transitive overrides added. Browser assets are not introduced by foundation. The inherited proxy and TLS trust were retained; private proxy settings and downloaded runtime tools remain outside Git.
+
+### Additional verification tools and platform evidence
+
+Playwright Python 1.64.1 (official PyPI release and Microsoft documentation, checked 2026-10-30; Python >=3.10) is isolated CI tooling, not an application dependency. PyYAML 6.0.3 checks contract metadata and documentation links. Google Java Format 1.24.0 ran under Java 17 after its Maven Central artifact checksum matched; it reformats source only and is not required at runtime. Official actions/upload-artifact v7 retains CI evidence for seven days.
+
+Windows setup-java did not list Temurin 17.0.21+9 for that platform. Its observed available list includes **17.0.20+8**, so Windows wrapper/unit verification uses that exact Java-17 toolchain; Linux/MySQL acceptance retains 17.0.21+9. This records platform-specific test evidence, not a recommendation to freeze security patches indefinitely. Windows MySQL runtime acceptance remains separate.

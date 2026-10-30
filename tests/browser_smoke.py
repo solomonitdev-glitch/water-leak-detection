@@ -16,7 +16,7 @@ with sync_playwright() as p:
     page.get_by_role('button',name='Sign in',exact=True).click()
     expect(page.get_by_role('heading',name='Overview',exact=True)).to_be_visible()
     # Establish an actual authenticated STOMP connection.
-    page.wait_for_function("document.querySelector('#live-status')?.textContent === 'Connected'",timeout=20000)
+    expect(page.locator('#live-status')).to_have_text('Connected',timeout=20000)
     for width in [1280,800,375]:
         page.set_viewport_size({'width':width,'height':900})
         page.screenshot(path=str(out/f'overview-{width}.png'),full_page=True)

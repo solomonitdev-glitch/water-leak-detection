@@ -9,7 +9,10 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "application_metadata")
 public class ApplicationMetadata {
-    @Id private Long id;
-    @Column(name = "schema_generation", nullable = false) private int schemaGeneration;
-    protected ApplicationMetadata() { }
+  @Id private Long id;
+
+  @Column(name = "schema_generation", nullable = false)
+  private int schemaGeneration;
+
+  protected ApplicationMetadata() {}
 }
