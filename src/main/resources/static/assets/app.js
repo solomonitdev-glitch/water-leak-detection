@@ -183,6 +183,9 @@ function metric(label, value, unit){
     class:'muted'
   }, ' '+unit)));
 }
+function qualityValue(sample, key) {
+  return sample?.quality?.every(flag => flag === 'VALID' || flag === 'GAP') ? sample[key] : null;
+}
 function paintOverview(){
   if(view!=='Overview')return;
   const m=overview?.latestMeasurement;
@@ -198,7 +201,7 @@ function paintOverview(){
     class:'muted', id:'live-status'
   }, liveStatus)), el('div', {
     class:'metrics'
-  }, metric('Inlet flow', m?.inletLpm, 'L/min'), metric('Outlet flow', m?.outletLpm, 'L/min'), metric('Signed flow difference', m?.inletLpm==null||m?.outletLpm==null?null:m.inletLpm-m.outletLpm, 'L/min'), metric('Observed inlet · last hour', volume?.observedInletLitres, 'L'), metric('Observed outlet · last hour', volume?.observedOutletLitres, 'L'), metric('Observed signed difference · last hour', volume?.observedSignedDifferenceLitres, 'L')), el('div', {
+  }, metric('Inlet flow', qualityValue(m, 'inletLpm'), 'L/min'), metric('Outlet flow', qualityValue(m, 'outletLpm'), 'L/min'), metric('Signed flow difference', qualityValue(m, 'inletLpm')==null||qualityValue(m, 'outletLpm')==null?null:m.inletLpm-m.outletLpm, 'L/min'), metric('Observed inlet · last hour', volume?.observedInletLitres, 'L'), metric('Observed outlet · last hour', volume?.observedOutletLitres, 'L'), metric('Observed signed difference · last hour', volume?.observedSignedDifferenceLitres, 'L')), el('div', {
     class:'grid'
   }, panel('Measurement evidence', el('p', {
   }, 'Device: '+(overview.deviceId??'No active source')), el('p', {
@@ -254,15 +257,15 @@ function paintLive(){
     class:'muted'
   }, paused?'Rendering paused; collection continues.':'Latest 90 intervals')), panel('Paired flow · L/min', el('div', {
     class:'chart-wrap'
-  }, canvas)), panel('Accessible measurement table', table([['Acquired', r=>stamp(r.acquisitionEnd)], ['Inlet L/min', r=>fmt(r.inletLpm)], ['Outlet L/min', r=>fmt(r.outletLpm)], ['Signed litres', r=>fmt(r.signedDifferenceLitres, 4)], ['Class', 'classification'], ['Quality', r=>r.quality.join(', ')], ['Source', 'sourceType']], chartSamples.slice(-15).reverse())));
+  }, canvas)), panel('Accessible measurement table', table([['Acquired', r=>stamp(r.acquisitionEnd)], ['Inlet L/min', r=>fmt(qualityValue(r, 'inletLpm'))], ['Outlet L/min', r=>fmt(qualityValue(r, 'outletLpm'))], ['Signed litres', r=>fmt(r.signedDifferenceLitres, 4)], ['Class', 'classification'], ['Quality', r=>r.quality.join(', ')], ['Source', 'sourceType']], chartSamples.slice(-15).reverse())));
   if(window.Chart)chart=new window.Chart(canvas, {
     type:'line', data:{
       labels:chartSamples.map(r=>new Date(r.acquisitionEnd).toLocaleTimeString('en-KE', {
         timeZone:'Africa/Nairobi'
       })), datasets:[{
-        label:'Inlet', data:chartSamples.map(r=>r.inletLpm), borderColor:'#22d3ee', pointRadius:0, tension:.1
+        label:'Inlet', data:chartSamples.map(r => qualityValue(r, 'inletLpm')), borderColor:'#22d3ee', pointRadius:0, tension:.1
       }, {
-        label:'Outlet', data:chartSamples.map(r=>r.outletLpm), borderColor:'#ffd38a', pointRadius:0, tension:.1
+        label:'Outlet', data:chartSamples.map(r => qualityValue(r, 'outletLpm')), borderColor:'#ffd38a', pointRadius:0, tension:.1
       }]
     }, options:{
       responsive:true, maintainAspectRatio:false, animation:false, plugins:{
