@@ -9,7 +9,8 @@ from playwright.sync_api import sync_playwright, expect
 out=Path('target/browser-evidence');out.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as p:
     browser=p.chromium.launch()
-    page=browser.new_page(viewport={'width':1280,'height':900})
+    context=browser.new_context(viewport={'width':1280,'height':900})
+    page=context.new_page()
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     def socket_events(socket):
