@@ -40,7 +40,7 @@ public class Registry {
     if (key == null || key.length() < 40 || key.length() > 100)
       throw new ApiException(401, "Device credential required");
     var row =
-        db.optional("SELECT * FROM devices WHERE credential_hash=? AND enabled=TRUE", hash(key));
+        db.optional("SELECT * FROM devices WHERE credential_hash=? AND enabled=TRUE AND section_id=1", hash(key));
     if (row == null) throw new ApiException(401, "Invalid device credential");
     return row;
   }

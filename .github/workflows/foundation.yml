@@ -74,8 +74,12 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: software-verification-evidence
+          name: waterline-software-and-verification
           path: |
+            target/water-leak-detection-0.1.0-SNAPSHOT.jar
+            docs/runbook.md
+            docs/system-guide.md
+            docs/verification-software.md
             target/browser-evidence/
             target/failsafe-reports/*.xml
             target/surefire-reports/*.xml
