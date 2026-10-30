@@ -60,12 +60,12 @@ public class TestRuns {
       @RequestParam(defaultValue = "0") int page,
       @RequestParam(defaultValue = "50") int size) {
     registry.section(id(sectionId));
-    return Pages.read(db, "test_runs", page, size, this::dto);
+    return Pages.read(db, "(SELECT * FROM test_runs WHERE section_id=1) scoped", page, size, this::dto);
   }
 
   @GetMapping("/{id}")
   Object get(@PathVariable String id) {
-    return dto(db.one("SELECT * FROM test_runs WHERE id=?", id(id)));
+    return dto(db.one("SELECT * FROM test_runs WHERE id=? AND section_id=1", id(id)));
   }
 
   @PostMapping
@@ -101,7 +101,7 @@ public class TestRuns {
                 "created_by",
                 actor));
     db.audit(actor, "TEST_RUN_CREATED", "TEST_RUN", Long.toString(id));
-    return dto(db.one("SELECT * FROM test_runs WHERE id=?", id));
+    return dto(db.one("SELECT * FROM test_runs WHERE id=? AND section_id=1", id));
   }
 
   @PatchMapping("/{id}")
@@ -109,7 +109,7 @@ public class TestRuns {
   Object update(@PathVariable String id, @RequestBody Map<String, Object> b, Principal p) {
     contracts.check("TestRunUpdate", b);
     registry.lock(1);
-    var old = db.one("SELECT * FROM test_runs WHERE id=? FOR UPDATE", id(id));
+    var old = db.one("SELECT * FROM test_runs WHERE id=? AND section_id=1 FOR UPDATE", id(id));
     if (b.containsKey("endedAt")) {
       Instant end = instant(text(b, "endedAt"));
       if (old.get("ended_at") != null

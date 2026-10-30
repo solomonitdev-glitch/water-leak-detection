@@ -56,7 +56,7 @@ public class Registry {
   }
 
   public Map<String, Object> device(long id) {
-    return deviceDto(db.one("SELECT * FROM devices WHERE id=?", id));
+    return deviceDto(db.one("SELECT * FROM devices WHERE id=? AND section_id=1", id));
   }
 
   public Map<String, Object> deviceDto(Map<String, Object> r) {
@@ -170,7 +170,7 @@ public class Registry {
   public Map<String, Object> calibrate(Map<String, Object> b, long actor) {
     lock(1);
     long sensor = id(text(b, "sensorId"));
-    db.one("SELECT * FROM sensors WHERE id=?", sensor);
+    db.one("SELECT s.* FROM sensors s JOIN devices d ON s.device_id=d.id WHERE s.id=? AND d.section_id=1", sensor);
     Instant effective = future(text(b, "effectiveFrom"));
     long version =
         db.count("SELECT COALESCE(MAX(version),0)+1 FROM calibrations WHERE sensor_id=?", sensor);

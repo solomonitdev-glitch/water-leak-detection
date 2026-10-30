@@ -275,7 +275,7 @@ public class Monitor {
   @Transactional
   public Map<String, Object> acknowledge(long alert, long actor) {
     registry.lock(1);
-    var r = db.one("SELECT * FROM alerts WHERE id=? FOR UPDATE", alert);
+    var r = db.one("SELECT * FROM alerts WHERE id=? AND section_id=1 FOR UPDATE", alert);
     if (r.get("acknowledged_at") == null) {
       db.update(
           "UPDATE alerts SET acknowledged_by=?,acknowledged_at=? WHERE id=?",
