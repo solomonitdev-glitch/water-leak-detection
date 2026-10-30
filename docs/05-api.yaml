@@ -2867,4 +2867,3 @@ components:
         fieldErrors:
         - field: samples[0].intervalEndMs
           message: Must exceed intervalStartMs
-

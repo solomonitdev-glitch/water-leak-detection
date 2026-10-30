@@ -32,7 +32,7 @@ The user asked this assistant to continue implementation. Recovered the exact `w
 | Official dependency review | COMPLETE for release/Java baseline; Flyway/MySQL runtime gate remains | Verified official Boot/Java/Maven/Connector evidence without guessing compatibility |
 | Task 001 implementation | IN PROGRESS | Minimal build, migration, schema validation and closed-by-default routes make a testable foundation |
 | Build and test compilation | COMPLETE | Temurin 17.0.21+9, Maven 3.9.16; executable JAR produced |
-| Real MySQL verification | INCOMPLETE | MySQL initializes but local Unix socket policy prevents startup; independent CI supplied |
+| Real MySQL verification | INITIAL CHECKS PASS | CI run 41021679380 passed migration/restart/health and outage checks on commit 2c1dba0; additional schema-drift test pending |
 | Documentation and file responsibilities | UPDATED | Quickstart, evidence, ADR, map and traceability keep generated code understandable |
 | Later application features | NOT YET DONE | Identity/roles, devices/configuration, ingestion, calculation/coverage, detection, reports, WebSocket/dashboard, Telegram outbox, simulator |
 | Release readiness | NOT YET DONE | Full contract/security/system/restore tests, deployment and handover |

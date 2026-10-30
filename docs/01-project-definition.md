@@ -30,4 +30,3 @@ Excluded: pressure sensing, Gmail/email, required paid SMS, ML, exact leak diagn
 ## Development gates
 
 Use iterative bounded increments: documentation → foundation → identity → ingestion → calculations → simulator → dashboard → detection → reporting → outbox → hardening → physical adapter. Each needs independent acceptance evidence and review. Task 000 defines contracts only. Task 001 is described, not authorised or implemented. No performance, availability or hardware accuracy target is a measured result.
-

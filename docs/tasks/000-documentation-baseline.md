@@ -43,4 +43,3 @@ Run available documentation/link/YAML checks; if no parser exists report manual 
 ## Codex instruction
 
 Implement this task only on a working branch and present changes for review. Do not merge or start task 001 automatically.
-

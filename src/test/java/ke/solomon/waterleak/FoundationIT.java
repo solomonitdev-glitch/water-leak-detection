@@ -47,6 +47,8 @@ class FoundationIT {
                 assertResponse(port, "/api/sections", 403, null);
                 try (var connection = DriverManager.getConnection(url, username, password);
                      var statement = connection.createStatement()) {
+                    assertTrue(connection.getMetaData().getDatabaseProductVersion().startsWith("8.4.13"),
+                        "Acceptance requires the pinned MySQL 8.4.13 runtime");
                     try (var rows = statement.executeQuery("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1")) {
                         assertTrue(rows.next()); assertEquals(1, rows.getInt(1));
                     }
@@ -56,6 +58,26 @@ class FoundationIT {
                 }
             }
         }
+    }
+
+    @Test void schemaDriftPreventsStartup() throws Exception {
+        try (var context = start()) { assertTrue(context.isActive()); }
+        try (var connection = DriverManager.getConnection(url, username, password);
+             var statement = connection.createStatement()) {
+            statement.execute("ALTER TABLE application_metadata DROP COLUMN schema_generation");
+            try {
+                Exception failure = assertThrows(Exception.class, this::start);
+                StringBuilder causes = new StringBuilder();
+                for (Throwable cause = failure; cause != null; cause = cause.getCause())
+                    causes.append(cause.getMessage()).append('\n');
+                assertTrue(causes.toString().contains("missing column [schema_generation]"),
+                    "Hibernate must reject the missing mapped column");
+            } finally {
+                statement.execute("ALTER TABLE application_metadata ADD COLUMN schema_generation INT NOT NULL DEFAULT 1");
+                statement.execute("ALTER TABLE application_metadata ALTER COLUMN schema_generation DROP DEFAULT");
+            }
+        }
+        try (var context = start()) { assertTrue(context.isActive()); }
     }
 
     private void assertResponse(int port, String path, int status, String body) throws Exception {

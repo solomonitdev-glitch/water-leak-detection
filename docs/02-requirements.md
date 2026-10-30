@@ -48,4 +48,3 @@ Anonymous access: login page, GET CSRF and POST login only (login still CSRF pro
 | NFR-07 | Bounded work | 60 samples/128 KiB; bounded pagination, range/point caps and timeouts |
 
 Targets remain unmeasured. Timing defaults are synthetic-only until experiments validate them.
-

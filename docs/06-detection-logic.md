@@ -37,4 +37,3 @@ At the end of 10 s valid stabilisation, enter NORMAL; stabilisation also fills t
 | QUALITY_UNKNOWN, no active event | fresh stabilisation complete | NORMAL; fresh trigger required |
 
 Connectivity, quality, acknowledgement and condition are separate fields. During unknown quality an active alert stays unresolved. On explicit source activation, detach the prior-source unresolved episode as specified in architecture; new-source recovery cannot close it. Same-source boot/restart retains the current episode and requires fresh recovery evidence. Persist alert and outbox with state, and require fresh stabilisation on restart; elapsed wall time alone never counts. Configuration change does not create a new duplicate loss episode or resolve an active one. Notifications are only for new committed live lifecycle transitions; no historical floods.
-
