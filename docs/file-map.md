@@ -48,3 +48,7 @@ Only files below exist in this baseline. Application paths in the historical blu
 ### Identity and registry
 
 `api/Contracts` validates scalar request fields from `contracts.json` (generated from OpenAPI); `api/RequestBoundary` limits body size and origin; `api/Problems` provides safe errors; `storage/Db` contains parameterised persistence. `security/Accounts`, `AuthController` and `BrowserIdentityFilter` implement passwords, sessions and revocation. `devices/Registry` owns devices, source activation and immutable versions; `AdminController` maps privileged HTTP calls. Flyway V2/V3 establish the domain tables and foreign keys. `BrowserIT` tests session/CSRF/role/credential behaviour on real MySQL.
+
+### Measurement and event pipeline
+
+`telemetry/PulseMath` owns conversion; `Telemetry` owns atomic ingestion, deduplication, time trust and version provenance. `monitoring/Monitor` owns durable evidence, offline/loss lifecycles and acknowledgement. `live/LiveEvents` orders and publishes committed events; `config/LiveConfiguration` restricts STOMP subscriptions and CONNECT CSRF. `reports/ReportWindow` calculates whole-interval coverage; `Reports` streams history and exports; `api/MonitoringController` maps reads and telemetry. `notifications/Outbox` leases committed jobs and separates fake from live delivery; `NotificationController` handles audited admin settings/retries. `experiments/TestRuns` records labelled experiments.

@@ -24,6 +24,9 @@ class BrowserIT {
         b.header("Content-Type","application/json");return browser.send(b.method(method,body==null?HttpRequest.BodyPublishers.noBody():HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body))).build(),HttpResponse.BodyHandlers.ofString());
     }
     private void csrf()throws Exception{var r=call("GET","/api/v1/auth/csrf",null,false);assertEquals(200,r.statusCode());token=(String)object(r.body()).get("token");}
+    private HttpResponse<String> ingest(Object body,String key)throws Exception{
+        return HttpClient.newHttpClient().send(HttpRequest.newBuilder(URI.create(base+"/api/v1/telemetry/batches")).header("Content-Type","application/json").header("Authorization","Bearer "+key).POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body))).build(),HttpResponse.BodyHandlers.ofString());
+    }
     @Test void sessionsCsrfRolesAndRegistry()throws Exception{
         String url=System.getenv("MYSQL_TEST_URL"),user=System.getenv("MYSQL_TEST_USERNAME"),pass=System.getenv("MYSQL_TEST_PASSWORD");
         assertNotNull(url,"mysql-it requires MYSQL_TEST_URL");assertTrue(url.matches("jdbc:mysql://127\\.0\\.0\\.1:[0-9]+/water_leak_foundation_test(?:\\?.*)?"));
@@ -45,6 +48,40 @@ class BrowserIT {
             String did=text(device,"id");
             var calibration=call("POST","/api/v1/admin/calibrations",map("sensorId",device.get("inletSensorId"),"pulsesPerLitre",450,"effectiveFrom",time(java.time.Instant.now().plusSeconds(3)),"synthetic",true,"notes","Synthetic test factor"),true);
             assertEquals(201,calibration.statusCode(),calibration.body());
+            var outletCalibration=call("POST","/api/v1/admin/calibrations",map("sensorId",device.get("outletSensorId"),"pulsesPerLitre",450,"effectiveFrom",time(java.time.Instant.now().plusSeconds(1)),"synthetic",true,"notes","Synthetic test factor"),true);
+            assertEquals(201,outletCalibration.statusCode(),outletCalibration.body());
+            var cfg=call("POST","/api/v1/admin/detection-configs",map("sectionId","1","absoluteLpm",.5,"relativeFraction",.1,"windowMs",1000,"stabilisationMs",1000,"triggerMs",1000,"recoveryMs",1000,"staleMs",10000,"clearingRatio",.7,"minValidLpm",1,"effectiveFrom",time(java.time.Instant.now().plusSeconds(1)),"synthetic",true),true);
+            assertEquals(201,cfg.statusCode(),cfg.body());
+            assertEquals(204,call("PUT","/api/v1/pipeline-sections/1/active-source",map("deviceId","integration-simulator"),true).statusCode());
+            Thread.sleep(4200); // Both interval start and end must follow all effective version boundaries.
+            var contract=ctx.getBean(ke.solomon.waterleak.api.Contracts.class);
+            String boot=UUID.randomUUID().toString(),key=text(object(d.body()),"deviceSecret");
+            long inCount=0,outCount=0;java.time.Instant first=null,last=null;Map<String,Object> firstBatch=null;
+            for(int seq=0;seq<5;seq++){
+                java.time.Instant end=java.time.Instant.now().minusMillis(200).truncatedTo(java.time.temporal.ChronoUnit.MILLIS);
+                if(first==null)first=end.minusMillis(1000);last=end;
+                int outDelta=seq==1||seq==2?30:45;
+                var sample=map("sequence",seq,"intervalStartMs",seq*1000,"intervalEndMs",(seq+1)*1000,"inletStartCount",inCount,"inletEndCount",inCount+45,"outletStartCount",outCount,"outletEndCount",outCount+outDelta,"deviceTime",time(end),"clockSynchronized",true,"clockUncertaintyMs",100);
+                var batch=map("schemaVersion",1,"deviceId","integration-simulator","bootId",boot,"sourceType","SIMULATOR","deliveryMode","LIVE","samples",List.of(sample));
+                if(seq==0)firstBatch=batch;
+                var accepted=ingest(batch,key);assertEquals(200,accepted.statusCode(),accepted.body());contract.check("BatchResult",object(accepted.body()));assertEquals(1,number(object(accepted.body()),"acceptedCount"));
+                inCount+=45;outCount+=outDelta;
+                var snapshot=call("GET","/api/v1/pipeline-sections/1/overview",null,false);assertEquals(200,snapshot.statusCode(),snapshot.body());contract.check("Overview",object(snapshot.body()));
+                if(seq==1)assertNotNull(object(snapshot.body()).get("activeAlertId"),snapshot.body());
+                if(seq<4)Thread.sleep(1000);
+            }
+            var duplicate=ingest(firstBatch,key);assertEquals(200,duplicate.statusCode());assertEquals(0,number(object(duplicate.body()),"acceptedCount"));assertEquals(1,number(object(duplicate.body()),"duplicateCount"));
+            var conflicting=new LinkedHashMap<>(firstBatch);conflicting.put("deliveryMode","BACKLOG");assertEquals(409,ingest(conflicting,key).statusCode());
+            var alerts=call("GET","/api/v1/alerts?sectionId=1",null,false);assertEquals(200,alerts.statusCode());
+            @SuppressWarnings("unchecked") var alertItems=(List<Map<String,Object>>)object(alerts.body()).get("items");
+            var loss=alertItems.stream().filter(x->x.get("category").equals("SUSPECTED_LOSS")).findFirst().orElseThrow();contract.check("Alert",loss);assertEquals("RECOVERED",loss.get("conditionState"));
+            var ack=call("POST","/api/v1/alerts/"+loss.get("id")+"/acknowledgement",null,true);assertEquals(200,ack.statusCode());assertNotNull(object(ack.body()).get("acknowledgedAt"));assertEquals("RECOVERED",object(ack.body()).get("conditionState"));
+            String query="sectionId=1&deviceId=integration-simulator&sourceType=SIMULATOR&from="+time(first)+"&to="+time(last);
+            var report=call("GET","/api/v1/reports/volume?"+query,null,false);assertEquals(200,report.statusCode(),report.body());contract.check("VolumeReport",object(report.body()));
+            var jobs=call("GET","/api/v1/admin/notification-jobs",null,false);assertEquals(200,jobs.statusCode());assertTrue(jobs.body().contains("SIMULATED"),jobs.body());
+            var experiment=call("POST","/api/v1/test-runs",map("sectionId","1","deviceId","integration-simulator","sourceType","SIMULATOR","scenario","Integration","seed",7,"notes","Synthetic only"),true);assertEquals(201,experiment.statusCode(),experiment.body());contract.check("TestRun",object(experiment.body()));
+            String runId=text(object(experiment.body()),"id");var finish=call("PATCH","/api/v1/test-runs/"+runId,map("notes","Complete","endedAt",time(java.time.Instant.now())),true);assertEquals(200,finish.statusCode(),finish.body());
+            assertEquals(409,call("PATCH","/api/v1/test-runs/"+runId,map("notes","Duplicate finish","endedAt",time(java.time.Instant.now())),true).statusCode());
             assertEquals(204,call("POST","/api/v1/auth/logout",null,true).statusCode());
             csrf();assertEquals(200,call("POST","/api/v1/auth/login",map("username","integration-viewer","password","viewer-test-password"),true).statusCode());csrf();
             assertEquals(403,call("GET","/api/v1/admin/users",null,false).statusCode());

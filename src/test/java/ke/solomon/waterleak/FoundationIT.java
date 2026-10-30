@@ -43,7 +43,7 @@ class FoundationIT {
                 int port = ((WebServerApplicationContext) context).getWebServer().getPort();
                 assertResponse(port, "/actuator/health/liveness", 200, "UP");
                 assertResponse(port, "/actuator/health/readiness", 200, "UP");
-                assertResponse(port, "/actuator/env", 403, null);
+                assertResponse(port, "/actuator/env", 401, null);
                 assertResponse(port, "/api/v1/pipeline-sections", 401, null);
                 try (var connection = DriverManager.getConnection(url, username, password);
                      var statement = connection.createStatement()) {

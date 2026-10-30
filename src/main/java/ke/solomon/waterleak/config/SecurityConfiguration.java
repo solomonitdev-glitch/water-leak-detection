@@ -21,6 +21,9 @@ import java.util.List;
 
 @Configuration
 public class SecurityConfiguration {
+    @Bean org.springframework.security.core.userdetails.UserDetailsService noDefaultAccounts(){
+        return username->{throw new org.springframework.security.core.userdetails.UsernameNotFoundException("Explicit accounts only");};
+    }
     @Bean @Order(1) SecurityFilterChain device(HttpSecurity http,Registry registry)throws Exception{
         return http.securityMatcher("/api/v1/telemetry/batches")
             .sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

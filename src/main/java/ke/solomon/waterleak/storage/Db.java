@@ -26,7 +26,7 @@ public class Db {
         String sql="INSERT INTO "+table+" ("+String.join(",",fields.keySet())+") VALUES ("+String.join(",",Collections.nCopies(fields.size(),"?"))+")";
         jdbc.update(c->{var ps=c.prepareStatement(sql,Statement.RETURN_GENERATED_KEYS);int i=1;
             for(Object value:fields.values())ps.setObject(i++,value instanceof Instant t?Timestamp.from(t):value);return ps;},keys);
-        return Objects.requireNonNull(keys.getKey()).longValue();
+        Number generated=keys.getKey();return generated==null?0:generated.longValue();
     }
     public String json(Object value){return json.writeValueAsString(value);}
     public Map<String,Object> object(String value){return json.readValue(value,new TypeReference<Map<String,Object>>(){});}

@@ -17,7 +17,8 @@ public class BrowserIdentityFilter extends OncePerRequestFilter {
     @Override protected void doFilterInternal(HttpServletRequest req,HttpServletResponse res,FilterChain chain)throws ServletException,IOException{
         var auth=SecurityContextHolder.getContext().getAuthentication();
         if(auth!=null&&auth.isAuthenticated()&&!"anonymousUser".equals(auth.getPrincipal())){
-            var user=accounts.enabled(auth.getName());
+            java.util.Map<String,Object> user;
+            try{user=accounts.enabled(auth.getName());}catch(org.springframework.dao.DataAccessException e){Problems.send(res,503,"Storage is unavailable");return;}
             if(user==null){SecurityContextHolder.clearContext();if(req.getSession(false)!=null)req.getSession(false).invalidate();Problems.send(res,401,"Session is no longer valid");return;}
             SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(auth.getName(),null,
                 List.of(new SimpleGrantedAuthority("ROLE_"+user.get("role")))));
