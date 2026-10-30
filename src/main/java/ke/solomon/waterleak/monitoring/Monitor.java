@@ -287,6 +287,14 @@ public class Monitor {
     return alert(alert);
   }
 
+  @EventListener
+  public void sourceChanged(Registry.SourceChanged event) {
+    var snapshot = overview();
+    if (snapshot.get("sourceType") != null) {
+      live.publish("STATUS", null, text(snapshot, "sourceType"), snapshot);
+    }
+  }
+
   public Map<String, Object> overview() {
     var section = registry.section(1);
     var row = db.one("SELECT * FROM monitoring_states WHERE section_id=1");

@@ -39,7 +39,12 @@ with sync_playwright() as p:
     effective=(dt.datetime.now(dt.timezone.utc)+dt.timedelta(seconds=1)).isoformat(timespec='milliseconds').replace('+00:00','Z')
     for position in ['inletSensorId','outletSensorId']:
         api('/admin/calibrations',{'sensorId':device[position],'pulsesPerLitre':450,'effectiveFrom':effective,'synthetic':True,'notes':'Browser acceptance fixture'})
+    page.get_by_role('button',name='Live readings',exact=True).click()
+    expect(page.get_by_role('heading',name='Live readings',exact=True)).to_be_visible()
     api('/pipeline-sections/1/active-source',{'deviceId':'browser-simulator'},'PUT')
+    expect(page.get_by_text('No records yet.',exact=True)).to_be_visible(timeout=10000)
+    page.get_by_role('button',name='Overview',exact=True).click()
+    expect(page.get_by_text('Device: browser-simulator',exact=True)).to_be_visible()
     pages=[page]
     for i in range(4):
         other_context=browser.new_context(viewport={'width':1280,'height':900})

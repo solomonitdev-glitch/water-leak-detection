@@ -13,10 +13,13 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class Registry {
+  public record SourceChanged() {}
   private final Db db;
+  private final org.springframework.context.ApplicationEventPublisher events;
 
-  public Registry(Db db) {
+  public Registry(Db db, org.springframework.context.ApplicationEventPublisher events) {
     this.db = db;
+    this.events = events;
   }
 
   public static String hash(String secret) {
@@ -131,6 +134,7 @@ public class Registry {
     db.update("UPDATE monitoring_states SET state_json='{}' WHERE section_id=1");
     db.update("UPDATE alerts SET quality_unknown=TRUE WHERE condition_state='ACTIVE'");
     db.audit(actor, "DEVICE_UPDATED", "DEVICE", Long.toString(did));
+    events.publishEvent(new SourceChanged());
     return device(did);
   }
 
@@ -164,6 +168,7 @@ public class Registry {
         d.get("id"),
         section);
     db.audit(actor, "SOURCE_ACTIVATED", "DEVICE", Db.sid(d, "id"));
+    events.publishEvent(new SourceChanged());
   }
 
   @Transactional

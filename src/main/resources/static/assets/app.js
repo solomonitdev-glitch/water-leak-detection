@@ -117,7 +117,9 @@ async function start(){
     class:'main-banner'
   }, banner), main)));
   feed=new LiveFeed(value=>{
+    const sourceChanged=overview?.deviceId!==value.deviceId;
     overview=value;
+    if(sourceChanged){chartSamples=[];volume=null;if(view==='Live readings')paintLive();}
     if(view==='Overview')paintOverview();
   }, m=>{
     if(!paused){
