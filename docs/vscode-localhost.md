@@ -99,8 +99,8 @@ The dashboard initially has no measurements. That is expected: it does not inven
 
 1. In **Administration → Devices**, register device ID `lab-simulator`, source **SIMULATOR**, with both sensor models identified as synthetic. Confirm your Windows date/time is correct and synchronised before declaring its time source validated.
 2. Copy the one-time device key privately. It is shown once; rotate the key if lost. It is not your dashboard password.
-3. Append inlet and outlet calibrations of **450 pulses/litre**, explicitly labelled **synthetic**, with a range covering approximately 4–6 L/min. These are software fixtures, not YF-S201 calibration evidence.
-4. Add the displayed synthetic detection defaults: 5-second window; 10-second stabilisation, trigger, recovery and stale periods; 0.5 L/min absolute tolerance; 0.1 relative tolerance; 0.7 clearing ratio; 1 L/min minimum flow.
+3. Open **Administration → Calibration** and append a separate calibration for the inlet and outlet sensor: **450 pulses/litre**, basis **Synthetic demonstration**, with notes identifying the software fixture. These are not YF-S201 calibration evidence.
+4. Open **Administration → Detection** and use the displayed synthetic defaults: `windowMs=5000`; `stabilisationMs=10000`, `triggerMs=10000`, `recoveryMs=10000`, `staleMs=10000`; 0.5 L/min absolute tolerance; 0.1 relative tolerance; 0.7 clearing ratio; 1 L/min minimum flow. The fields labelled ms take milliseconds, not seconds.
 5. Activate this source. Wait at least six seconds after submitting the last calibration/configuration so a sample does not straddle its effective-time boundary.
 6. Keep the Java terminal running. Open a **second** VS Code terminal and run:
 
