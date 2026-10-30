@@ -80,8 +80,22 @@ with sync_playwright() as p:
         page.get_by_role('button',name=screen,exact=True).click()
         expect(page.get_by_role('heading',name=screen,exact=True)).to_be_visible()
         page.screenshot(path=str(out/(screen.lower().replace(' ','-')+'.png')),full_page=True)
+    # Existing live sockets must not keep revoked user data on screen.
+    users=page.request.get('http://127.0.0.1:8080/api/v1/admin/users?size=200').json()['items']
+    viewer=next(record for record in users if record['username']=='integration-viewer')
+    api('/admin/users/'+viewer['id'],{'role':'VIEWER','enabled':True},'PATCH')
+    viewer_context=browser.new_context()
+    viewer_page=viewer_context.new_page();viewer_page.goto('http://127.0.0.1:8080/')
+    viewer_page.get_by_label('Username',exact=True).fill('integration-viewer')
+    viewer_page.get_by_label('Password',exact=True).fill('viewer-test-password')
+    viewer_page.get_by_role('button',name='Sign in',exact=True).click()
+    expect(viewer_page.locator('#live-status')).to_have_text('Connected',timeout=20000)
+    expect(viewer_page.get_by_role('button',name='Administration',exact=True)).to_have_count(0)
+    api('/admin/users/'+viewer['id'],{'role':'VIEWER','enabled':False},'PATCH')
+    expect(viewer_page.get_by_role('heading',name='Sign in',exact=True)).to_be_visible(timeout=15000)
+    viewer_context.close()
     page.get_by_role('button',name='Sign out',exact=True).click()
     expect(page.get_by_role('heading',name='Sign in',exact=True)).to_be_visible()
     assert not errors,errors
     browser.close()
-print('Browser login, STOMP CONNECT, navigation, logout and responsive overflow checks PASS')
+print('Browser login, STOMP CONNECT, navigation, revocation, logout and responsive overflow checks PASS')

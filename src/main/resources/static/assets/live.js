@@ -8,10 +8,12 @@ import {
 from './api.js';
 /** Subscribe first, then merge from a committed snapshot watermark. Gaps force a refetch. */
 export class LiveFeed {
-  constructor(snapshot, measurement, status){
+  constructor(snapshot, measurement, status, expired){
     this.snapshot=snapshot;
     this.measurement=measurement;
     this.status=status;
+    this.expired=expired;
+    this.queuedRefresh=false;
     this.last=0n;
     this.buffer=[];
     this.ready=false;
@@ -27,12 +29,16 @@ export class LiveFeed {
       }
     });
     this.client.beforeConnect=async()=>{
-      const token=await refreshCsrf();
-      this.client.connectHeaders={
-        [token.headerName]:token.token
-      };
-      this.ready=false;
-      this.buffer=[];
+      try {
+        await request('/auth/me');
+        const token=await refreshCsrf();
+        this.client.connectHeaders={ [token.headerName]:token.token };
+        this.ready=false;
+        this.buffer=[];
+      } catch(error) {
+        if(error.status===401) { this.stop(); this.expired?.(); }
+        else this.status('Backend unavailable; reconnecting');
+      }
     };
     this.client.onConnect=()=>{
       this.status('Connected');
@@ -49,7 +55,8 @@ export class LiveFeed {
     this.client.activate();
   }
   async refetch(){
-    if(this.refreshing||this.closed)return;
+    if(this.closed)return;
+    if(this.refreshing){this.queuedRefresh=true;return;}
     this.refreshing=true;
     this.ready=false;
     try{
@@ -62,13 +69,16 @@ export class LiveFeed {
       for(const event of buffered)this.receive(event);
     }
     catch(error){
-      this.status(error.message);
+      if(error.status===401){this.stop();this.expired?.();}
+      else this.status(error.message);
     }
     finally{
       this.refreshing=false;
+      if(this.queuedRefresh&&!this.closed){this.queuedRefresh=false;this.refetch();}
     }
   }
   receive(event){
+    if(this.closed)return;
     if(!this.ready){
       if(this.buffer.length<500)this.buffer.push(event);
       else this.refetch();

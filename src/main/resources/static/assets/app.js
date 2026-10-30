@@ -24,17 +24,21 @@ async function safe(action){
     return await action();
   }
   catch(error){
-    if(error.status===401){
+    if(error.status===401&&user){
       feed?.stop();
       login('Your session expired. Sign in again.');
     }
-    else notice(error.message);
+    else {notice(error.message);const password=document.querySelector('input[name="password"]');if(password)password.value='';}
     return undefined;
   }
 }
 function login(message=''){
   const loginNotice=el('div');
   user=null;
+  view='Login';
+  overview=null;
+  volume=null;
+  chartSamples=[];
   chart?.destroy();
   feed?.stop();
   app.removeAttribute('aria-busy');
@@ -71,6 +75,7 @@ function login(message=''){
 }
 async function start(){
   user=await request('/auth/me');
+  liveStatus='Connecting';
   app.removeAttribute('aria-busy');
   banner=el('div', {
     'aria-live':'polite'
@@ -124,7 +129,7 @@ async function start(){
     liveStatus=text;
     const node=document.querySelector('#live-status');
     if(node)node.textContent=text;
-  });
+  }, ()=>login('Your session expired. Sign in again.'));
   await navigate('Overview');
   await safe(()=>feed.start());
 }
