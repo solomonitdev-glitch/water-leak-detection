@@ -1,6 +1,6 @@
 # Task 001 — Application foundation (not started)
 
-Status: IN PROGRESS following explicit user software takeover on 2026-10-30. See ADR 0002 and verification-001. Build passes; actual MySQL acceptance and Windows verification are incomplete.
+Status: IN PROGRESS following explicit user software takeover on 2026-10-30. See ADR 0002 and verification-001. Build, migration/restart/health/outage and schema-drift checks pass in real-MySQL CI run 41022064103. Windows execution and backup/restore verification remain incomplete.
 
 ## Prerequisites
 

@@ -14,4 +14,4 @@
 
 ## Current foundation checkpoint
 
-Backend code now exists but is not the full application. Compilation and packaging pass; actual MySQL migration/restart/outage checks passed in CI run 41021679380. The additional schema-drift test awaits its next CI run. Local server startup is blocked by Unix socket policy. Windows commands are untested. Flyway's public verified-version list omits MySQL 8.4; do not claim vendor certification. Dashboard, accounts, telemetry, detector, reports, simulator, Telegram and physical validation remain unimplemented. See verification-001 and ADR 0002.
+Backend code now exists but is not the full application. Compilation and packaging pass; actual MySQL migration/restart/outage checks passed in CI run 41021679380. Schema-drift rejection/restoration also passed in CI run 41022064103. Local server startup is blocked by Unix socket policy. Windows commands are untested. Flyway's public verified-version list omits MySQL 8.4; do not claim vendor certification. Dashboard, accounts, telemetry, detector, reports, simulator, Telegram and physical validation remain unimplemented. See verification-001 and ADR 0002.

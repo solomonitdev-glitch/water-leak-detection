@@ -22,9 +22,9 @@ Only liveness and readiness are publicly permitted. All other routes are denied;
 | MySQL local server startup | BLOCKED: Unix socket creation denied by runtime, including `/tmp` |
 | Migration, restart, health access, outage | PASS in [CI run 41021679380](https://github.com/solomonitdev-glitch/water-leak-detection/actions/runs/41021679380), commit `2c1dba0`: 1 integration test, 0 failures/errors/skips; outage step passed |
 | Windows execution | NOT YET DONE; PowerShell instructions are supplied but untested |
-| Schema mismatch | Additional guarded missing-column test added after first green run; subsequent CI result pending |
+| Schema mismatch | PASS in [CI run 41022064103](https://github.com/solomonitdev-glitch/water-leak-detection/actions/runs/41022064103), commit `852a402`: missing mapped column prevents startup; restored column permits startup |
 | Backup/restore, broader operations | NOT YET DONE |
 
 Test guard accepts only `jdbc:mysql://127.0.0.1:<port>/water_leak_foundation_test`. Credentials are explicit `MYSQL_TEST_*` variables and override application environment values only inside the test context. Two application starts must retain exactly one successful migration and the metadata row. Health tests check no component details and denial of unrelated routes.
 
-CI uses a fresh official `mysql:8.4.13` service, Temurin 17.0.21+9, Maven Wrapper and `-Pmysql-it verify`. A second step stops that service while the packaged application runs and requires readiness 503 with liveness 200. The first CI result was observed successful. The additional missing-column/schema-restoration test requires a subsequent successful run. This remains integration evidence, not vendor certification.
+CI uses a fresh official `mysql:8.4.13` service, Temurin 17.0.21+9, Maven Wrapper and `-Pmysql-it verify`. A second step stops that service while the packaged application runs and requires readiness 503 with liveness 200. The second CI run succeeded: **2 integration tests, 0 failures, 0 errors, 0 skipped**, plus the database-outage shell check. This remains integration evidence, not vendor certification. Local link check: 23 Markdown files, 59 links, zero broken targets. No full-product or Windows acceptance is claimed.
