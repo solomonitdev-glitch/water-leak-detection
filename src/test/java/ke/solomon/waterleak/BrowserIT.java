@@ -117,6 +117,51 @@ class BrowserIT {
                   true)
               .statusCode());
       csrf();
+      var connected = new java.util.concurrent.CompletableFuture<String>();
+      var listener =
+          new java.net.http.WebSocket.Listener() {
+            private final StringBuilder frame = new StringBuilder();
+
+            public void onOpen(java.net.http.WebSocket socket) {
+              socket.request(1);
+            }
+
+            public java.util.concurrent.CompletionStage<?> onText(
+                java.net.http.WebSocket socket, CharSequence text, boolean last) {
+              frame.append(text);
+              if (last) connected.complete(frame.toString());
+              socket.request(1);
+              return null;
+            }
+
+            public java.util.concurrent.CompletionStage<?> onClose(
+                java.net.http.WebSocket socket, int code, String reason) {
+              connected.complete("CLOSED " + code + " " + reason);
+              return null;
+            }
+
+            public void onError(java.net.http.WebSocket socket, Throwable error) {
+              connected.completeExceptionally(error);
+            }
+          };
+      String cookieHeader =
+          cookies.getCookieStore().getCookies().stream()
+              .map(c -> c.getName() + "=" + c.getValue())
+              .collect(java.util.stream.Collectors.joining("; "));
+      var websocket =
+          HttpClient.newHttpClient()
+              .newWebSocketBuilder()
+              .header("Cookie", cookieHeader)
+              .header("Origin", base)
+              .buildAsync(URI.create(base.replace("http:", "ws:") + "/ws"), listener)
+              .join();
+      websocket
+          .sendText(
+              "CONNECT\naccept-version:1.2\nhost:127.0.0.1\nX-CSRF-TOKEN:" + token + "\n\n\0", true)
+          .join();
+      String connectionFrame = connected.get(10, java.util.concurrent.TimeUnit.SECONDS);
+      assertTrue(connectionFrame.startsWith("CONNECTED"), connectionFrame);
+      websocket.sendClose(java.net.http.WebSocket.NORMAL_CLOSURE, "Test complete").join();
       var me = call("GET", "/api/v1/auth/me", null, false);
       assertEquals(200, me.statusCode());
       assertFalse(me.body().contains("password"));

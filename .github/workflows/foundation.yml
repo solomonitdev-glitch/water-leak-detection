@@ -80,6 +80,7 @@ jobs:
             target/failsafe-reports/*.xml
             target/surefire-reports/*.xml
             target/restore-test.sha256
+            foundation-app.log
           retention-days: 7
   windows-build:
     runs-on: windows-latest

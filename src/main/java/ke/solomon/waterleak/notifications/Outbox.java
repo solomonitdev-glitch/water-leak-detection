@@ -2,8 +2,6 @@ package ke.solomon.waterleak.notifications;
 
 import static ke.solomon.waterleak.api.Values.*;
 
-import java.net.URI;
-import java.net.http.*;
 import java.sql.Timestamp;
 import java.time.*;
 import java.util.*;
@@ -27,14 +25,15 @@ public class Outbox {
   private final Environment env;
   private final TransactionTemplate tx;
   private final Registry registry;
-  private final HttpClient http =
-      HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build();
+  private final TelegramGateway gateway;
 
-  public Outbox(Db d, Environment e, PlatformTransactionManager tm, Registry r) {
+  public Outbox(
+      Db d, Environment e, PlatformTransactionManager tm, Registry r, TelegramGateway gateway) {
     db = d;
     env = e;
     tx = new TransactionTemplate(tm);
     registry = r;
+    this.gateway = gateway;
   }
 
   private boolean configured() {
@@ -153,35 +152,10 @@ public class Outbox {
                 + ". Alert #"
                 + job.get("alert_id")
                 + ". Suspected loss is not a confirmed leak.";
-        String body = db.json(map("chat_id", env.getProperty("TELEGRAM_CHAT_ID"), "text", text));
-        var request =
-            HttpRequest.newBuilder(
-                    URI.create(
-                        "https://api.telegram.org/bot"
-                            + env.getProperty("TELEGRAM_BOT_TOKEN")
-                            + "/sendMessage"))
-                .timeout(Duration.ofSeconds(7))
-                .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(body))
-                .build();
-        var response = http.send(request, HttpResponse.BodyHandlers.ofString());
-        if (response.statusCode() == 429) {
-          retrySeconds = 60L;
-          try {
-            var data = db.object(response.body());
-            var params = (Map<?, ?>) data.get("parameters");
-            retrySeconds = Math.max(1, ((Number) params.get("retry_after")).longValue());
-          } catch (Exception ignored) {
-          }
-          error = "Provider rate limit";
-        } else if (response.statusCode() >= 500) {
-          retrySeconds = backoff(number(job, "attempts"));
-          error = "Provider temporarily unavailable";
-        } else if (response.statusCode() != 200
-            || !Boolean.TRUE.equals(db.object(response.body()).get("ok"))) {
-          state = "FAILED";
-          error = "Provider rejected request";
-        }
+        var delivery = gateway.deliver(text, backoff(number(job, "attempts")));
+        retrySeconds = delivery.retryAfter();
+        error = delivery.safeError();
+        if (delivery.permanentFailure()) state = "FAILED";
       } catch (Exception e) {
         retrySeconds = backoff(number(job, "attempts"));
         error = "Notification transport unavailable";
