@@ -29,3 +29,5 @@ Baseline: [software acceptance](verification-software.md), [requirements](02-req
 | NFR-07 Bounds | Strict scalar/body/page/range/bucket limits | Unit and integration checks; streaming history avoids materialising all raw results |
 
 The runbook and system guide map the public API to services, tables, worker and browser. The original OpenAPI remains the wire contract; generated request metadata is checked for drift. Not every line in the broader planned test catalogue has a dedicated executable test; residual scope is explicit.
+
+Local handover supplement: [VS Code guide](vscode-localhost.md), launchers and shared tasks implement the Windows first-run path for NFR-05. CI now checks their PowerShell 5.1 syntax, Java preflight and process-variable preservation. The result for the new handover commit is tracked by its workflow; installation/runtime acceptance on the user's actual Windows/MySQL machine remains NOT YET DONE.

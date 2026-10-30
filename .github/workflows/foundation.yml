@@ -78,6 +78,7 @@ jobs:
           path: |
             target/water-leak-detection-0.1.0-SNAPSHOT.jar
             docs/runbook.md
+            docs/vscode-localhost.md
             docs/system-guide.md
             docs/verification-software.md
             target/browser-evidence/
@@ -101,4 +102,9 @@ jobs:
           .\mvnw.cmd -B -ntp test
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m unittest discover -s simulator
+          exit $LASTEXITCODE
+      - name: Windows PowerShell 5.1 local launcher checks
+        shell: pwsh
+        run: |
+          powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\tests\launcher_checks.ps1
           exit $LASTEXITCODE

@@ -29,7 +29,9 @@ target/
 .env.*
 !.env.example
 .idea/
-.vscode/
+.vscode/*
+!.vscode/tasks.json
+!.vscode/extensions.json
 
 
 __pycache__/

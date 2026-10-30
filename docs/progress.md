@@ -81,3 +81,9 @@ Implemented a same-origin vanilla-module dashboard: login, overview, live charts
 ## Final accepted code checkpoint
 
 Code commit `39e9421ecd936143c3f2efc14042a6f12525fc42` passed full run 41033256057. Five distinct authenticated HTTP sessions received five 1 Hz acquisitions with acquisition-to-all-render delays of 437, 368, 2122, 1412 and 508 ms. This is software-only CI evidence within the 5-second target, not hardware or general-load certification. The browser also verifies that disabling a viewer closes live access and clears the dashboard to sign-in. Diagnostic values excluded by backend quality are not plotted as validated live flow. Runnable JAR, guides and evidence are retained in the run artifact for seven days; source remains in GitHub. Subsequent handover documentation does not change the accepted application code.
+
+## VS Code localhost handover — 2026-10-30
+
+The software code at `5dcb81a` passed full CI run 41034524759, including source-change chart clearing. The user requested completion and local VS Code instructions. Added a Windows-first installation/demo guide, two private-prompt launchers, shared tasks/extension recommendation and Windows PowerShell 5.1 parser/JDK preflight checks. Why: a passing CI build is not an understandable installation procedure on the user's laptop. Local launch deliberately binds loopback, uses the existing database/JAR/API, stores no credential file and keeps external delivery disabled.
+
+The latest intended hardware configuration is ESP32 plus two YF-S201 half-inch sensors (ADR 0004); older one-sensor inventory entries above remain historical. Firmware, safe wiring, rig dimensions, calibration and experiments are NOT YET DONE. Real Telegram destination testing and user-machine installation are NOT YET DONE. New handover checks are pending CI at this commit; do not infer they passed from older runs. No merge or public deployment performed. See [VS Code guide](vscode-localhost.md).

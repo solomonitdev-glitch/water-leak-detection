@@ -1,5 +1,7 @@
 # Run, demonstrate and maintain Waterline
 
+For first setup in Windows VS Code, start with the [step-by-step localhost guide](vscode-localhost.md). The guide includes private-prompt launchers and database setup.
+
 Use the current implementation branch until its review is merged. [System guide](system-guide.md) explains the modules; [verification](verification-software.md) states what actually passed.
 
 ## 1. Prepare the machine and database

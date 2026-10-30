@@ -4,11 +4,11 @@ The laboratory software is implemented and has passing automated acceptance evid
 
 | Item | Status and consequence |
 | --- | --- |
-| Hardware | One owned flow sensor cannot supply two physical measurement points. Board/model, safe wiring, second sensor, rig and calibration remain incomplete. |
+| Hardware | Intended setup is ESP32 and two YF-S201 half-inch sensors. Safe wiring, exact board/rig dimensions and calibration remain unverified; the earlier one-sensor inventory is historical (ADR 0004). |
 | Physical conclusions | No measured sensor accuracy, validated physical thresholds, confirmed-leak diagnosis, exact location or utility-scale claim. |
-| Firmware | The authenticated paired-counter contract is implemented; board-specific firmware and physical tests still need confirmed hardware. |
+| Firmware | The authenticated paired-counter contract is implemented; board-specific firmware and physical tests remain unimplemented/unverified. |
 | Telegram | Fake jobs/provider-policy tests pass. Actual delivery needs private bot/chat configuration and explicit live mode; accepted does not mean read and crashes can duplicate external delivery. |
-| User deployment | CI is not installation on the user's machine. Local MySQL setup and private credentials are described in the runbook. |
+| User deployment | CI is not installation on the user's machine. Local MySQL setup and private credentials are described in the runbook and VS Code guide. |
 | Windows | Wrapper/unit/simulator checks pass. A complete Windows/MySQL runtime trial is not claimed. |
 | Flyway/MySQL support | Actual 8.4.13 integration passes. Redgate's public verified list omits 8.4; no vendor-certification/commercial-support claim. |
 | Fragmented reporting | Whole intervals only; many independent gaps may require a smaller query. No boundary interpolation or invented whole-period totals. |
