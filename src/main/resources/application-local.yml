@@ -1,0 +1,4 @@
+# Keep credentials in environment variables. No default database or account.
+logging:
+  level:
+    ke.solomon.waterleak: INFO

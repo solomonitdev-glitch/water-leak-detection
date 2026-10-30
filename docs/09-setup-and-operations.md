@@ -31,3 +31,8 @@ Minimal liveness; readiness requires DB connection and schema validation, never 
 Future backup procedure: use mysqldump with a secure option-file path/interactive credential mechanism (never password on command line), --single-transaction --routines --triggers for the chosen development database; retain encrypted backup outside repository. Restore with mysql into a newly created dedicated restore database using a least-privilege restore account. Guard target name/host against development/production databases before any destructive step. Verify counts, foreign keys, configuration references and representative history; record timestamp/checksum and restore evidence. This procedure is a plan, not a completed backup test.
 
 Troubleshoot in order: service logs → exact runtime/pins → schema/readiness → authentication/CSRF → source/time quality → outbox status. Never fix unavailable DB by disabling Flyway/validation, missing data by zero-fill, or proxy/TLS issues by bypassing verification. Bound list/history/export sizes as in detection/API docs; no retention deletion until reviewed policy exists.
+
+
+## Implemented foundation instructions
+
+Use [foundation quickstart](foundation-quickstart.md) for the current executable slice and [verification record](verification-001.md) for test limits. Earlier full-product procedures are planned specifications, not completed features.

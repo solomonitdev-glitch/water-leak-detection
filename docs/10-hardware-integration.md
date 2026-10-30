@@ -9,3 +9,4 @@ Future ESP32 adapter registers as PHYSICAL and owns paired cumulative counters o
 Physical experiment plan: identify sensor model/range and wiring/electrical compatibility; measure each channel's pulses against independently collected known volume over repeated flow levels; record raw pulses, reference instrument/uncertainty, timing, temperature/rig conditions, K per sensor, valid range and repeatability. Characterise zero/low-flow, stopped counter ambiguity and paired timing. Establish thresholds only from evidence, version changes and keep simulation separate. Compare physical paired series only after both sensors and timing are validated. No pressure, exact leak-location inference or automatic actuator control is added.
 
 Hardware acceptance remains PENDING: safe rig/wiring review, second sensor, reference volume experiments, measured accuracy and controlled loss/recovery/offline runs. Simulator success proves software behaviour only.
+

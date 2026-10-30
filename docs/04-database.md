@@ -28,3 +28,4 @@ Lock section monitoring/source row then boot row; consistent lock order. Validat
 Indexes: samples(device_id,boot_id,sequence) unique and (device_id,measurement/end via results); results trusted measurement_end + device/source filters; alerts(section_id,started_at,id); jobs(status,next_attempt_at,lease expiry); test_runs(section_id,started_at); audit(changed_at,id). Verify actual query plans later; no performance claim.
 
 On restart restore active alerts/config references/watermarks; clear rolling fresh window and pending/recovery durations. State QUALITY_UNKNOWN until fresh stabilisation; do not advance time with downtime. Persist restart generation so recovered timers cannot resume accidentally. Event sequence persists across restarts. Offline status is separate from loss, and any offline alert lifecycle cannot close a loss alert. Backups include all FKs and version history; restore only into a guarded isolated database before counting recovery as verified.
+

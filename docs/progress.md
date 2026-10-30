@@ -20,3 +20,22 @@ Task 000 documentation continued for review on **2026-10-29** on branch `work`, 
 | Application/hardware/performance/live-provider evidence | Not performed | No executable application or accuracy claims |
 
 Task 000 is not fully acceptance-complete: dependency support/compatibility and exact MySQL patch verification remain outstanding. The former full OpenAPI tooling blocker is resolved. Review/save and publish the narrow domain additions in environment settings to activate policy, then retry affected evidence and API operations; saving the draft alone is not activation. The assistant has not published the environment. Do not begin Task 001 without its explicit request and prerequisite gate. See [verification](verification-000.md), [dependencies](dependencies.md), [limitations](known-limitations.md) and [file map](file-map.md).
+
+
+## Software takeover — 2026-10-30
+
+The user asked this assistant to continue implementation. Recovered the exact `work` checkpoint at `79e5d64`; existing draft PR #2 is the documentation review target (the earlier no-PR report above is historical). Original Codex environment/editor and unapplied domain draft were left unchanged.
+
+| Step | Status | What and why |
+| --- | --- | --- |
+| Repository recovery | COMPLETE | Retrieved all 22 files at the existing checkpoint to preserve contracts |
+| Official dependency review | COMPLETE for release/Java baseline; Flyway/MySQL runtime gate remains | Verified official Boot/Java/Maven/Connector evidence without guessing compatibility |
+| Task 001 implementation | IN PROGRESS | Minimal build, migration, schema validation and closed-by-default routes make a testable foundation |
+| Build and test compilation | COMPLETE | Temurin 17.0.21+9, Maven 3.9.16; executable JAR produced |
+| Real MySQL verification | INCOMPLETE | MySQL initializes but local Unix socket policy prevents startup; independent CI supplied |
+| Documentation and file responsibilities | UPDATED | Quickstart, evidence, ADR, map and traceability keep generated code understandable |
+| Later application features | NOT YET DONE | Identity/roles, devices/configuration, ingestion, calculation/coverage, detection, reports, WebSocket/dashboard, Telegram outbox, simulator |
+| Release readiness | NOT YET DONE | Full contract/security/system/restore tests, deployment and handover |
+| Hardware validation | NOT YET DONE | Second flow sensor, final rig dimensions, calibration and comparison trials still required |
+
+See [foundation evidence](verification-001.md) and [run instructions](foundation-quickstart.md). No PR merged; product is not complete.

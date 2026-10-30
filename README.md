@@ -4,7 +4,7 @@ Software-first IoT water-loss monitoring prototype using Spring Boot, MySQL, an 
 
 ## Current status
 
-Documentation and planning only. No application, fully approved foundation dependency baseline, running dashboard, or hardware accuracy claim yet.
+Backend foundation implementation is now available for review: Maven build, Spring Boot, Flyway, restricted health endpoints and guarded MySQL tests. Compilation/packaging pass; real database runtime checks are pending. No dashboard or hardware accuracy claim yet. See [quickstart](docs/foundation-quickstart.md) and [verification](docs/verification-001.md).
 
 The software models two flow channels. Only one physical sensor is currently available; inlet/outlet physical comparison still requires a second suitable sensor. Use explicitly labelled simulated data until then.
 
@@ -20,7 +20,7 @@ The software models two flow channels. Only one physical sensor is currently ava
 8. [Setup/operations](docs/09-setup-and-operations.md) and [hardware boundary](docs/10-hardware-integration.md)
 9. [Dependency verification (partial)](docs/dependencies.md), [limitations](docs/known-limitations.md), [progress](docs/progress.md) and [file map](docs/file-map.md)
 
-The [original blueprint](docs/software-blueprint.md) is historical; topic documents and accepted ADRs govern. Task 000 documentation is prepared for review and the OpenAPI contract passes full conformance validation. Browser pins and backend release/BOM evidence are verified; foundation support/compatibility approval remains BLOCKED by documentation-host policy denials. See the ledger for exact evidence and limits. [Task 001](docs/tasks/001-application-foundation.md) is a future bounded specification, not started or authorised by task 000.
+The [original blueprint](docs/software-blueprint.md) is historical; topic documents and accepted ADRs govern. Documentation PR #2 remains unmerged. The explicit takeover request authorizes foundation implementation under [ADR 0002](docs/decisions/0002-software-takeover.md). Earlier dependency-policy blockers remain historical; current verification and runtime limits are recorded separately.
 
 ## Scope
 
@@ -31,3 +31,4 @@ No pressure sensing, Gmail, mandatory paid SMS, machine learning, exact leak loc
 ## Development process
 
 Iterative and incremental SDLC. Implement one bounded task, verify its acceptance criteria, document results and preserve a Git checkpoint. Complete task 000 verification gates before requesting task 001; do not generate the entire product in one pass.
+

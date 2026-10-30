@@ -1,6 +1,6 @@
 # Task 001 — Application foundation (not started)
 
-Status: BLOCKED prerequisite; specification only. Do not implement automatically after task 000.
+Status: IN PROGRESS following explicit user software takeover on 2026-10-30. See ADR 0002 and verification-001. Build passes; actual MySQL acceptance and Windows verification are incomplete.
 
 ## Prerequisites
 
@@ -17,3 +17,4 @@ Proposed files only when requested: pom.xml (BOM/build/test pins); mvnw/mvnw.cmd
 Verify exact Java/wrapper versions and resolved dependency tree; frozen verified pins. From an empty dedicated test database run Flyway then Hibernate validation; restart without destructive schema mutation; DB outage causes readiness failure while liveness stays minimal; no secret/default account in Git/logs. Run meaningful foundation tests against actual MySQL 8.4, capture counts/exit status. Document tested Windows PowerShell and Unix install/run/health commands and required environment variables. Optional containers only if supported, never replace MySQL compatibility with H2. Restore test uses separate guarded target.
 
 Update traceability OPS-01, NFR-03/05/06, file map/progress and limitations. Report actual startup/check results and remaining blockers. Do not continue to task 002, ingestion or dashboard; no merge without request.
+

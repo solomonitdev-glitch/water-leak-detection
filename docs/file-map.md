@@ -26,3 +26,21 @@ Only files below exist in this baseline. Application paths in the historical blu
 | `docs/verification-000.md` | Task 000 check commands, outcomes and limits |
 | `docs/progress.md` | Actual completed documentation and remaining gates |
 | `docs/file-map.md` | Complete current inventory; no planned application files presented as existing |
+
+
+## Foundation implementation additions
+
+| Path | Responsibility |
+| --- | --- |
+| `pom.xml` | Boot BOM, Java 17 build, dependencies and explicit mysql-it profile |
+| `mvnw`, `mvnw.cmd`, `.mvn/wrapper/maven-wrapper.properties` | Verified Maven bootstrap and distribution checksum |
+| `.env.example`, `.gitignore` | Required configuration names and exclusion of local secrets/builds |
+| `src/main/java/ke/solomon/waterleak/WaterLeakApplication.java` | Spring Boot entry point |
+| `src/main/java/ke/solomon/waterleak/config/SecurityConfiguration.java` | Permit only two minimal health probes; deny other routes; no default account |
+| `src/main/java/ke/solomon/waterleak/config/ApplicationMetadata.java` | Minimal explicit Hibernate schema-validation mapping |
+| `src/main/resources/application.yml`, `application-local.yml` | External DB configuration, validation and restricted health |
+| `src/main/resources/db/migration/V1__foundation.sql` | Minimal versioned schema; no business tables yet |
+| `src/test/java/ke/solomon/waterleak/FoundationIT.java` | Real-MySQL guarded migration/restart/health integration test |
+| `.github/workflows/foundation.yml` | Independent MySQL integration and service-outage verification |
+| `docs/decisions/0002-software-takeover.md` | Takeover authority, dependency/runtime gates |
+| `docs/foundation-quickstart.md`, `docs/verification-001.md` | Run instructions and honest evidence |

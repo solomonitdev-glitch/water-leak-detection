@@ -30,3 +30,4 @@ Telegram replaces required SMS; Gmail excluded. Physical thresholds/calibration 
 - Define one atomic batch/idempotency policy: conflicting duplicates or invalid new samples reject the batch without partial business effects.
 - Prefer durable database job naming consistently: notification_jobs (outbox pattern).
 - No numeric performance or hardware accuracy claim is a measured result until evidence exists.
+

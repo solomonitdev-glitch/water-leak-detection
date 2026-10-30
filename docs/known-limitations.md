@@ -10,3 +10,8 @@
 - Telegram submission can duplicate after provider-acceptance crash; outbox does not promise exactly-once external delivery.
 
 - Source activation detaches unresolved prior-source alerts with quality unknown; new-source measurements cannot resolve them. They remain historical unresolved investigations, not measured recoveries.
+
+
+## Current foundation checkpoint
+
+Backend code now exists but is not the full application. Compilation and packaging pass; actual MySQL migration/restart/outage checks are not yet claimed. Local server startup is blocked by Unix socket policy. Windows commands are untested. Flyway's public verified-version list omits MySQL 8.4; do not claim vendor certification. Dashboard, accounts, telemetry, detector, reports, simulator, Telegram and physical validation remain unimplemented. See verification-001 and ADR 0002.

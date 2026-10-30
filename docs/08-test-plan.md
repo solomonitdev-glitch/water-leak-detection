@@ -29,3 +29,8 @@ All tests below are PLANNED, not implemented or passed. Documentation checks and
 After relevant increments exist: isolated test database, fake notifications, registered SIMULATOR with synthetic K=450 and fixed seed. Run normal → sustained loss → ACK → recovery. Verify raw/derived totals, single episode, independent ACK, live ordering and outbox status. Repeat offline, backlog and new boot/restart; verify no fabricated zeros/recovery/floods. Roll back an injected failed mixed batch and inspect all business tables. These are required future checks, not runnable commands today.
 
 Record command, environment/tool versions, selected target, test counts, expected/actual, exit status and result artifact time. Separate failures/skips/unrun from pass; a zero-test run is not readiness. Optional physical and live Telegram checks require explicit prerequisites. Documentation-stage checks: local links, file-map completeness, YAML parsing, reference resolution, example schema validation and manual cross-document role/time/atomicity review; full OpenAPI conformance now passes with openapi-spec-validator 0.7.2 as recorded in [verification](verification-000.md).
+
+
+## Foundation implementation traceability — 2026-10-30
+
+OPS-01 and NFR-05/06: `FoundationIT` covers migrate/validate, retained migration and metadata across two starts. CI outage step covers readiness/liveness separation. NFR-03: integration checks deny unrelated routes and hide health details; full SEC-01 identity/CSRF/role behaviour remains unimplemented. Tests compile; actual runtime results remain pending in verification-001. Backup/restore, interrupted transaction rollback and Windows execution remain incomplete.

@@ -6,7 +6,7 @@ Read README.md, docs/decisions/0001-baseline-clarifications.md, docs/software-bl
 
 ## Current task boundary
 
-Only documentation task 000 is ready. Do not generate application code, pom.xml, migrations, firmware, UI or simulator until a later implementation task is requested. Documentation examples are allowed.
+The user requested software takeover on 2026-10-30. ADR 0002 authorizes Task 001 foundation implementation. Runtime acceptance remains pending real MySQL checks; do not advance to later features until they pass. Preserve the original scope and existing PRs.
 
 ## Fixed scope
 
@@ -29,3 +29,4 @@ No React/Vue, JWT, MQTT, microservices, pressure sensors, Gmail, ML, exact leak 
 - For implementation tasks, run relevant checks and report actual results. Current docs-only task needs consistency/link/contract review, not fabricated application tests.
 - Update progress, file map and requirements traceability with each slice.
 - Finish with delivered behaviour, changed files, verification, limitations and the next task. Do not implement the next task automatically.
+

@@ -1,0 +1,56 @@
+name: Foundation verification
+on:
+  pull_request:
+    branches: [main, work]
+permissions:
+  contents: read
+jobs:
+  mysql-foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.4.13
+        env:
+          MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+          MYSQL_DATABASE: water_leak_foundation_test
+          MYSQL_USER: foundation_test
+          # Ephemeral CI database only; never a deployment credential.
+          MYSQL_PASSWORD: ci-isolated-foundation-only
+        ports: ['33316:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      MYSQL_TEST_URL: jdbc:mysql://127.0.0.1:33316/water_leak_foundation_test
+      MYSQL_TEST_USERNAME: foundation_test
+      MYSQL_TEST_PASSWORD: ci-isolated-foundation-only
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17.0.21+9'
+      - name: Migration, restart and restricted health
+        run: sh mvnw -B -ntp -Pmysql-it verify
+      - name: Database outage leaves liveness up and readiness down
+        env:
+          DB_URL: ${{ env.MYSQL_TEST_URL }}
+          DB_USERNAME: ${{ env.MYSQL_TEST_USERNAME }}
+          DB_PASSWORD: ${{ env.MYSQL_TEST_PASSWORD }}
+          MYSQL_SERVICE_ID: ${{ job.services.mysql.id }}
+        run: |
+          java -jar target/water-leak-detection-0.1.0-SNAPSHOT.jar > foundation-app.log 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8080/actuator/health/readiness > /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          test "$ready" = true
+          docker stop "$MYSQL_SERVICE_ID"
+          test "$(curl -sS -o /tmp/readiness.json -w '%{http_code}' http://127.0.0.1:8080/actuator/health/readiness)" = 503
+          test "$(curl -sS -o /tmp/liveness.json -w '%{http_code}' http://127.0.0.1:8080/actuator/health/liveness)" = 200

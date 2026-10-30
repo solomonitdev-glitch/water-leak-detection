@@ -19,3 +19,4 @@ Every screen: initial loading skeleton with aria-busy; successful content; empty
 | Administration | ADMIN-only accounts/devices/rotation, immutable calibration/config append, source activation, Telegram settings/jobs, audit | Validate version conflicts; show key once and never on later reads; deliberate source change warning; fake notification status never says Telegram delivered |
 
 Interactions follow fetch snapshot plus ordered live merge from [architecture](03-architecture.md). Reconnect backoff capped at 30 s; clear/reset on login expiry. Forms retain safe input after server validation errors. Notification failure shows alert remains durable; acknowledgement success does not imply recovery. Destructive administrative choices need clear scope and deliberate submission. Keyboard smoke review at 1280, 800 and 375 px is planned, not performed.
+
