@@ -71,6 +71,16 @@ class BrowserIT {
                 if(seq<4)Thread.sleep(1000);
             }
             var duplicate=ingest(firstBatch,key);assertEquals(200,duplicate.statusCode());assertEquals(0,number(object(duplicate.body()),"acceptedCount"));assertEquals(1,number(object(duplicate.body()),"duplicateCount"));
+            long rowsBefore=ctx.getBean(ke.solomon.waterleak.storage.Db.class).count("SELECT COUNT(*) FROM telemetry_samples");
+            long eventsBefore=ctx.getBean(ke.solomon.waterleak.storage.Db.class).count("SELECT commit_event_sequence FROM pipeline_sections WHERE id=1");
+            @SuppressWarnings("unchecked") var firstRaw=(Map<String,Object>)((List<?>)firstBatch.get("samples")).get(0);
+            var invalidRaw=new LinkedHashMap<>(firstRaw);invalidRaw.put("sequence",1);invalidRaw.put("intervalStartMs",1000);invalidRaw.put("intervalEndMs",2000);invalidRaw.put("inletStartCount",45);invalidRaw.put("inletEndCount",44);
+            var atomicBatch=new LinkedHashMap<>(firstBatch);atomicBatch.put("bootId",UUID.randomUUID().toString());atomicBatch.put("deliveryMode","BACKLOG");atomicBatch.put("samples",List.of(firstRaw,invalidRaw));
+            assertEquals(400,ingest(atomicBatch,key).statusCode());
+            assertEquals(rowsBefore,ctx.getBean(ke.solomon.waterleak.storage.Db.class).count("SELECT COUNT(*) FROM telemetry_samples"));
+            assertEquals(eventsBefore,ctx.getBean(ke.solomon.waterleak.storage.Db.class).count("SELECT commit_event_sequence FROM pipeline_sections WHERE id=1"));
+            var wrongSource=new LinkedHashMap<>(firstBatch);wrongSource.put("sourceType","PHYSICAL");assertEquals(403,ingest(wrongSource,key).statusCode());
+            var extraField=new LinkedHashMap<>(firstBatch);extraField.put("pressure",2);assertEquals(400,ingest(extraField,key).statusCode());
             var conflicting=new LinkedHashMap<>(firstBatch);conflicting.put("deliveryMode","BACKLOG");assertEquals(409,ingest(conflicting,key).statusCode());
             var alerts=call("GET","/api/v1/alerts?sectionId=1",null,false);assertEquals(200,alerts.statusCode());
             @SuppressWarnings("unchecked") var alertItems=(List<Map<String,Object>>)object(alerts.body()).get("items");

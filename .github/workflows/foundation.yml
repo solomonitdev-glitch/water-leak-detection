@@ -1,4 +1,4 @@
-name: Foundation verification
+name: Software verification
 on:
   pull_request:
     branches: [main, work]
@@ -12,7 +12,7 @@ jobs:
       mysql:
         image: mysql:8.4.13
         env:
-          MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+          MYSQL_ROOT_PASSWORD: ci-isolated-root-only
           MYSQL_DATABASE: water_leak_foundation_test
           MYSQL_USER: foundation_test
           # Ephemeral CI database only; never a deployment credential.
@@ -33,8 +33,22 @@ jobs:
         with:
           distribution: temurin
           java-version: '17.0.21+9'
-      - name: Migration, restart and restricted health
+      - name: Application integration and contracts
         run: sh mvnw -B -ntp -Pmysql-it verify
+      - name: Simulator and source checks
+        run: |
+          python3 -m unittest discover -s simulator
+          for file in src/main/resources/static/assets/*.js; do node --input-type=module --check < "$file"; done
+      - name: Install browser test tools
+        run: |
+          python3 -m venv /tmp/waterline-browser-tests
+          /tmp/waterline-browser-tests/bin/pip install playwright==1.64.1
+          /tmp/waterline-browser-tests/bin/playwright install --with-deps chromium
+      - name: Isolated backup and restore
+        env:
+          MYSQL_SERVICE_ID: ${{ job.services.mysql.id }}
+          RESTORE_DATABASE: water_leak_restore_test
+        run: sh tests/backup_restore.sh
       - name: Database outage leaves liveness up and readiness down
         env:
           DB_URL: ${{ env.MYSQL_TEST_URL }}
@@ -51,6 +65,33 @@ jobs:
             sleep 1
           done
           test "$ready" = true
+          /tmp/waterline-browser-tests/bin/python tests/browser_smoke.py
           docker stop "$MYSQL_SERVICE_ID"
           test "$(curl -sS -o /tmp/readiness.json -w '%{http_code}' http://127.0.0.1:8080/actuator/health/readiness)" = 503
           test "$(curl -sS -o /tmp/liveness.json -w '%{http_code}' http://127.0.0.1:8080/actuator/health/liveness)" = 200
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: software-verification-evidence
+          path: |
+            target/browser-evidence/
+            target/failsafe-reports/*.xml
+            target/surefire-reports/*.xml
+            target/restore-test.sha256
+          retention-days: 7
+  windows-build:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17.0.21+9'
+      - name: PowerShell wrapper, Java unit tests and simulator
+        shell: pwsh
+        run: |
+          .\mvnw.cmd -B -ntp test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s simulator
+          exit $LASTEXITCODE
