@@ -6,7 +6,7 @@ Read README.md, docs/decisions/0001-baseline-clarifications.md, docs/software-bl
 
 ## Current task boundary
 
-The user requested software takeover on 2026-10-30. ADR 0002 authorizes Task 001 foundation implementation. Runtime acceptance remains pending real MySQL checks; do not advance to later features until they pass. Preserve the original scope and existing PRs.
+The user explicitly requested completion of all software stages and progress documentation on 2026-10-30. ADR 0003 supersedes the earlier stop-after-one-task boundary. Foundation MySQL CI passed. Proceed through verified increments, preserving the original scope and existing PRs. Never mark planned or blocked checks complete.
 
 ## Fixed scope
 
@@ -28,5 +28,5 @@ No React/Vue, JWT, MQTT, microservices, pressure sensors, Gmail, ML, exact leak 
 - Exclude secrets from files/logs. Live Telegram disabled by default.
 - For implementation tasks, run relevant checks and report actual results. Current docs-only task needs consistency/link/contract review, not fabricated application tests.
 - Update progress, file map and requirements traceability with each slice.
-- Finish with delivered behaviour, changed files, verification, limitations and the next task. Do not implement the next task automatically.
+- Record delivered behaviour, file responsibilities, verification and limitations for each increment; continue through the authorised software scope. Do not merge PRs without request.
 

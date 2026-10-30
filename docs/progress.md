@@ -39,3 +39,7 @@ The user asked this assistant to continue implementation. Recovered the exact `w
 | Hardware validation | NOT YET DONE | Second flow sensor, final rig dimensions, calibration and comparison trials still required |
 
 See [foundation evidence](verification-001.md) and [run instructions](foundation-quickstart.md). No PR merged; product is not complete.
+
+## Stage 2 — Identity and registry
+
+Implementation added: explicit first-admin bootstrap; BCrypt passwords; session fixation protection, session CSRF and live account revocation; ADMIN/OPERATOR/VIEWER server rules; hashed one-time device credentials; immutable calibration/detection configuration; source activation and audit. Why: secure identities and immutable configuration must exist before accepting device measurements. Request schemas are generated from the unchanged OpenAPI contract and checked strictly. New JDBC services isolate row locks and SQL from controllers/browser. CI acceptance is pending; compilation is checked separately. User instruction now authorises continued software stages under ADR 0003.

@@ -44,3 +44,7 @@ Only files below exist in this baseline. Application paths in the historical blu
 | `.github/workflows/foundation.yml` | Independent MySQL integration and service-outage verification |
 | `docs/decisions/0002-software-takeover.md` | Takeover authority, dependency/runtime gates |
 | `docs/foundation-quickstart.md`, `docs/verification-001.md` | Run instructions and honest evidence |
+
+### Identity and registry
+
+`api/Contracts` validates scalar request fields from `contracts.json` (generated from OpenAPI); `api/RequestBoundary` limits body size and origin; `api/Problems` provides safe errors; `storage/Db` contains parameterised persistence. `security/Accounts`, `AuthController` and `BrowserIdentityFilter` implement passwords, sessions and revocation. `devices/Registry` owns devices, source activation and immutable versions; `AdminController` maps privileged HTTP calls. Flyway V2/V3 establish the domain tables and foreign keys. `BrowserIT` tests session/CSRF/role/credential behaviour on real MySQL.

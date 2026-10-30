@@ -44,13 +44,13 @@ class FoundationIT {
                 assertResponse(port, "/actuator/health/liveness", 200, "UP");
                 assertResponse(port, "/actuator/health/readiness", 200, "UP");
                 assertResponse(port, "/actuator/env", 403, null);
-                assertResponse(port, "/api/sections", 403, null);
+                assertResponse(port, "/api/v1/pipeline-sections", 401, null);
                 try (var connection = DriverManager.getConnection(url, username, password);
                      var statement = connection.createStatement()) {
                     assertTrue(connection.getMetaData().getDatabaseProductVersion().startsWith("8.4.13"),
                         "Acceptance requires the pinned MySQL 8.4.13 runtime");
                     try (var rows = statement.executeQuery("SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1")) {
-                        assertTrue(rows.next()); assertEquals(1, rows.getInt(1));
+                        assertTrue(rows.next()); assertEquals(3, rows.getInt(1));
                     }
                     try (var rows = statement.executeQuery("SELECT schema_generation FROM application_metadata WHERE id = 1")) {
                         assertTrue(rows.next()); assertEquals(1, rows.getInt(1));
