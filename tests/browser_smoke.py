@@ -65,6 +65,8 @@ with sync_playwright() as p:
         page.set_viewport_size({'width':width,'height':900})
         page.screenshot(path=str(out/f'overview-{width}.png'),full_page=True)
         assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'),f'Page overflows at {width}'
+    page.keyboard.press('Tab')
+    expect(page.locator(':focus')).to_be_visible()
     for screen in ['Live readings','Alerts','History & reports','Test runs','Administration']:
         page.get_by_role('button',name=screen,exact=True).click()
         expect(page.get_by_role('heading',name=screen,exact=True)).to_be_visible()
