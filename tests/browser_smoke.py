@@ -42,7 +42,16 @@ with sync_playwright() as p:
     api('/pipeline-sections/1/active-source',{'deviceId':'browser-simulator'},'PUT')
     pages=[page]
     for i in range(4):
-        other=page.context.new_page();other.goto('http://127.0.0.1:8080/');expect(other.get_by_role('heading',name='Overview',exact=True)).to_be_visible();expect(other.locator('#live-status')).to_have_text('Connected',timeout=20000);pages.append(other)
+        other_context=browser.new_context(viewport={'width':1280,'height':900})
+        other=other_context.new_page();other.goto('http://127.0.0.1:8080/')
+        other.get_by_label('Username',exact=True).fill('integration-admin')
+        other.get_by_label('Password',exact=True).fill('isolated-test-password')
+        other.get_by_role('button',name='Sign in',exact=True).click()
+        expect(other.get_by_role('heading',name='Overview',exact=True)).to_be_visible()
+        expect(other.locator('#live-status')).to_have_text('Connected',timeout=20000)
+        pages.append(other)
+    session_ids={next(cookie['value'] for cookie in session.context.cookies() if cookie['name']=='JSESSIONID') for session in pages}
+    assert len(session_ids)==5,'Expected five independent authenticated HTTP sessions'
     page.reload();expect(page.locator('#live-status')).to_have_text('Connected',timeout=20000)
     time.sleep(2.2)
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'simulator'))
@@ -59,8 +68,8 @@ with sync_playwright() as p:
         for session in pages:expect(session.locator('#main')).to_have_attribute('data-sample-id',sample,timeout=5000)
         latencies.append(int(time.time()*1000)-acquired)
     assert max(latencies)<=5000,latencies
-    print('Five sessions / five 1 Hz acquisitions: acquisition-to-all-render latency ms',latencies)
-    for other in pages[1:]:other.close()
+    print('Five independent sessions / five 1 Hz acquisitions: acquisition-to-all-render latency ms',latencies)
+    for other in pages[1:]:other.context.close()
     for width in [1280,800,375]:
         page.set_viewport_size({'width':width,'height':900})
         page.screenshot(path=str(out/f'overview-{width}.png'),full_page=True)
