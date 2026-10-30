@@ -1,0 +1,6 @@
+{
+  "package": "@stomp/stompjs",
+  "version": "7.5.0",
+  "integrity": "sha512-xh3sdzEYH8M+krQGBOgj+U0BLBHd7ccTj8YM3mVxaULMTW/wx2QBWf448pilRiWZKjglhDmNILxM3W+j/Ch9uw==",
+  "tarball": "https://registry.npmjs.org/@stomp/stompjs/-/stompjs-7.5.0.tgz"
+}

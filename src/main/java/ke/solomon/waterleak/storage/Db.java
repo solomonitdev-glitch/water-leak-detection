@@ -13,9 +13,10 @@ import ke.solomon.waterleak.api.*;
 /** Parameterised persistence helpers. Table/column fragments are application literals only. */
 @Repository
 public class Db {
-    public final JdbcTemplate jdbc;
+    private final JdbcTemplate jdbc;
     private final ObjectMapper json=new ObjectMapper();
     public Db(JdbcTemplate jdbc){this.jdbc=jdbc;}
+    public JdbcTemplate jdbc(){return jdbc;}
     public List<Map<String,Object>> rows(String sql,Object... args){return jdbc.queryForList(sql,args);}
     public Map<String,Object> one(String sql,Object...args){var rows=rows(sql,args);if(rows.isEmpty())throw new ApiException(404,"Resource not found");return rows.get(0);}
     public Map<String,Object> optional(String sql,Object...args){var rows=rows(sql,args);return rows.isEmpty()?null:rows.get(0);}

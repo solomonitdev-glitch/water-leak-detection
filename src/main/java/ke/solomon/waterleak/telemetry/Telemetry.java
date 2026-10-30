@@ -86,7 +86,7 @@ public class Telemetry {
             accepted++;if(classification.equals("HISTORICAL"))historical++;if(classification.equals("UNCERTAIN"))uncertain++;
         }
         if(accepted>0)db.update("UPDATE devices SET last_received_at=? WHERE id=?",Timestamp.from(received),did);
-        Long last=db.jdbc.queryForObject("SELECT MAX(sequence_number) FROM telemetry_samples WHERE device_id=? AND boot_id=?",Long.class,did,boot);
+        Long last=db.jdbc().queryForObject("SELECT MAX(sequence_number) FROM telemetry_samples WHERE device_id=? AND boot_id=?",Long.class,did,boot);
         return map("acceptedCount",accepted,"duplicateCount",duplicates,"historicalCount",historical,"uncertainCount",uncertain,"lastAcceptedSequence",last,"requestId",UUID.randomUUID().toString());
     }
     private boolean same(Map<String,Object>a,Map<String,Object>b){return a!=null&&b!=null&&Objects.equals(a.get("id"),b.get("id"));}

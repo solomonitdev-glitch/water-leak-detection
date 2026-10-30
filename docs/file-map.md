@@ -52,3 +52,7 @@ Only files below exist in this baseline. Application paths in the historical blu
 ### Measurement and event pipeline
 
 `telemetry/PulseMath` owns conversion; `Telemetry` owns atomic ingestion, deduplication, time trust and version provenance. `monitoring/Monitor` owns durable evidence, offline/loss lifecycles and acknowledgement. `live/LiveEvents` orders and publishes committed events; `config/LiveConfiguration` restricts STOMP subscriptions and CONNECT CSRF. `reports/ReportWindow` calculates whole-interval coverage; `Reports` streams history and exports; `api/MonitoringController` maps reads and telemetry. `notifications/Outbox` leases committed jobs and separates fake from live delivery; `NotificationController` handles audited admin settings/retries. `experiments/TestRuns` records labelled experiments.
+
+### Dashboard
+
+`static/index.html` is the same-origin shell; `assets/app.css` defines responsive navy/cyan presentation; `dom.js` creates DOM using text nodes, labels and tables; `api.js` owns session/CSRF fetches; `live.js` merges STOMP events from snapshot watermarks; `app.js` implements domain screens and role-specific forms. `assets/vendor` holds verified offline browser distributions, licenses, archive integrity metadata and SHA256SUMS. No frontend build tool or runtime CDN is needed.
