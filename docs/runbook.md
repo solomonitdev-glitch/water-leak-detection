@@ -72,3 +72,7 @@ For your deployment, stop operator writes or use `mysqldump --single-transaction
 Troubleshooting order: actual process/readiness → DB URL/user/grants and migration history → session/CSRF → enabled device/key/source → calibration/config effective boundary → acquisition clock/quality → outbox. Do not disable Flyway, TLS, CSRF or validation to make a failing test appear green. If no values appear, diagnostics may show UNCERTAIN, uncalibrated, below-range or boundary-excluded samples; those are not measured zero flow.
 
 For remote hosting, supply HTTPS, Secure cookies (`SESSION_COOKIE_SECURE=true`), a deliberately configured server bind address, private database networking and reviewed same-origin proxy handling. Public deployment, real secrets, user-machine installation and physical wiring require their own acceptance; no deployment is claimed by a Git commit or CI result.
+
+## Download the tested package
+
+The [accepted build run](https://github.com/solomonitdev-glitch/water-leak-detection/actions/runs/41033256057) retains `waterline-software-and-verification`: runnable JAR under `target/`, operating/system guides, XML test evidence, screenshots and a restore checksum. GitHub sign-in with repository access is required. The artifact expires seven days after its run; the source and workflow can reproduce it. You still need Java 17, a local MySQL database and private process configuration before `java -jar` can start the application. Downloading an artifact is not installation or deployment.

@@ -21,7 +21,7 @@ Baseline: [software acceptance](verification-software.md), [requirements](02-req
 | FR-15 Admin/audit | Accounts, Registry, notification settings and audit logs | Mutations attributed, key once/hash storage, protected reads; no secrets in public DTOs |
 | FR-16 Recovery | Flyway, monitoring state, boots, outbox | Unresolved alert survives restart with cleared evidence; expiry/budget retry tested |
 | NFR-01 Time | UTC storage and EAT display | UTC contract/scalar handling and acquisition/receipt separation; Nairobi display code |
-| NFR-02 Responsiveness | 1 Hz device flow and committed events | Five-session CI example 339–404 ms acquisition-to-all-render; not a general/hardware guarantee |
+| NFR-02 Responsiveness | 1 Hz device flow and committed events | Five independent authenticated sessions in CI 41033256057: 437–2122 ms acquisition-to-all-render; not a general/hardware guarantee |
 | NFR-03 Secret safety | Hashes, private process settings, safe errors | DTO/role tests, sanitised provider-policy checks, no default login; full penetration audit NOT DONE |
 | NFR-04 Accessibility | Semantic labels/tables/focus, contrast and responsive CSS | Browser 1280/800/375 and keyboard-focus smoke; main text contrast exceeds 8:1, input boundary corrected above 3:1. Manual audit NOT DONE |
 | NFR-05 Reproducibility | Wrapper/pins, runbook, Windows/Linux CI | Windows build/unit/simulator and Linux/MySQL pass; actual Windows/MySQL installation NOT DONE |

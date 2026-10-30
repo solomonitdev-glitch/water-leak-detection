@@ -2,7 +2,7 @@
 
 ## Current software handover — 2026-10-30
 
-The laboratory software is implemented and its automated acceptance run is green: [run 41030699953](https://github.com/solomonitdev-glitch/water-leak-detection/actions/runs/41030699953), code commit `1634578`. Eleven Java unit tests, four real-MySQL integration tests, two simulator tests, browser/STOMP/five-session delivery, responsive navigation, keyboard smoke, asset/contract checks, isolated restore and database-outage probes passed; Windows wrapper/unit verification also passed. No tests were silently skipped in the selected suites.
+The laboratory software is implemented and its automated acceptance run is green: [run 41033256057](https://github.com/solomonitdev-glitch/water-leak-detection/actions/runs/41033256057), code commit `39e9421`. Eleven Java unit tests, four real-MySQL integration tests, two simulator tests, browser/STOMP/five-session delivery, responsive navigation, keyboard smoke, asset/contract checks, isolated restore and database-outage probes passed; Windows wrapper/unit verification also passed. No tests were silently skipped in the selected suites.
 
 | Stage | Status | Why it was necessary |
 | --- | --- | --- |
@@ -77,3 +77,7 @@ Implemented paired ingestion in one row-locked transaction, typed canonical retr
 ## Stage 4 — Dashboard and integrated review
 
 Implemented a same-origin vanilla-module dashboard: login, overview, live charts and accessible table, alerts/acknowledgement, coverage reports/CSV, test runs and role-specific administration. Local Chart.js/STOMP packages match npm integrity hashes; their licenses and file checksums are retained. Browser uses backend calculations, explicit source/quality labels and subscribe-before-snapshot event merging. Live Telegram remains disabled without server credentials. Integration review found and corrected direct field access on a proxied JDBC repository; calls now use a method so Spring forwards to the initialized target. End-to-end acceptance is pending another CI run.
+
+## Final accepted code checkpoint
+
+Code commit `39e9421ecd936143c3f2efc14042a6f12525fc42` passed full run 41033256057. Five distinct authenticated HTTP sessions received five 1 Hz acquisitions with acquisition-to-all-render delays of 437, 368, 2122, 1412 and 508 ms. This is software-only CI evidence within the 5-second target, not hardware or general-load certification. The browser also verifies that disabling a viewer closes live access and clears the dashboard to sign-in. Diagnostic values excluded by backend quality are not plotted as validated live flow. Runnable JAR, guides and evidence are retained in the run artifact for seven days; source remains in GitHub. Subsequent handover documentation does not change the accepted application code.

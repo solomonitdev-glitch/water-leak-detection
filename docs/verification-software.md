@@ -4,16 +4,16 @@ Updated 2026-10-30. Scope: laboratory software and synthetic input. No physical 
 
 ## Accepted baseline
 
-[CI run 41030699953](https://github.com/solomonitdev-glitch/water-leak-detection/actions/runs/41030699953) passed at code commit `1634578452211fcb857729e6e0168c5beb5a1f75`. Earlier full run 41029688668 also passed. The final handover edit adds current documentation and rejects blank private Telegram configuration; its own PR checks remain separately observable.
+[CI run 41033256057](https://github.com/solomonitdev-glitch/water-leak-detection/actions/runs/41033256057) passed at code commit `39e9421ecd936143c3f2efc14042a6f12525fc42`. Earlier full run 41029688668 also passed. The final code includes quality-gated plotting, explicit resource scope, blank-private-setting rejection and revoked-session cleanup. Subsequent handover documentation does not change the accepted application code; current PR checks remain independently observable.
 
 | Check | Observed result |
 | --- | --- |
 | Java unit suites | 11 passed, 0 failures/errors/skips: arithmetic/coverage/CSV, request bounds/origin, Telegram provider policy |
 | Real MySQL 8.4.13 suites | 4 passed, 0 failures/errors/skips: foundation restart/schema rejection; HTTP/session/CSRF/roles/device/ingestion/detection/recovery/report flow; durable episode and expired-job recovery |
 | Python simulator | 2 deterministic generator tests pass; browser test uses real authenticated counter submission |
-| Browser flow | Chromium login, authenticated STOMP CONNECT, five live sessions, navigation, logout and screenshots pass |
+| Browser flow | Chromium login, authenticated STOMP CONNECT, five live sessions, navigation, disabled-user live revocation, logout and screenshots pass |
 | Responsive/keyboard | 1280, 800 and 375 px overflow checks and keyboard-focus smoke pass |
-| Software latency example | Run 41029688668: five 1 Hz acquisitions reached all five sessions in 404, 347, 339, 347, 350 ms; this CI fixture is not a hardware/general performance guarantee |
+| Software latency example | Run 41033256057: five 1 Hz acquisitions reached five distinct authenticated HTTP sessions in 437, 368, 2122, 1412, 508 ms; this CI fixture is not a hardware/general performance guarantee |
 | Backup/restore | Separate guarded restore database; counts for domain/migration tables and measurement/sample references match |
 | Database outage | Packaged app readiness becomes 503 while liveness remains 200 |
 | Windows | PowerShell Maven Wrapper, Java unit and simulator checks pass under Temurin 17.0.20+8 |
