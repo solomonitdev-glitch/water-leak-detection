@@ -1,6 +1,6 @@
-# Database design (no migrations yet)
+# Database design and implementation
 
-Target MySQL 8.4 LTS, exact patch and driver pending [verification](dependencies.md). Use InnoDB, explicit foreign keys/checks/uniques, UTC DATETIME(3), unsigned-free signed BIGINT identifiers and nonnegative bounded telemetry integers. API database IDs are decimal strings. No destructive automatic retention in V1.
+Implemented on MySQL 8.4.13 with Flyway V1–V3; exact dependency and runtime evidence is in [verification](verification-software.md) and the [ledger](dependencies.md). Domain JDBC services supplement the foundation JPA validation mapping; migration SQL is the executed schema authority. Use InnoDB, explicit foreign keys/checks/uniques, UTC DATETIME(3), unsigned-free signed BIGINT identifiers and nonnegative bounded telemetry integers. API database IDs are decimal strings. No destructive automatic retention in V1.
 
 | Table | Required data and constraints |
 |---|---|

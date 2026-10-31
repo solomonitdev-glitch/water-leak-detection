@@ -1,0 +1,110 @@
+name: Software verification
+on:
+  pull_request:
+    branches: [main, work]
+permissions:
+  contents: read
+jobs:
+  mysql-foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    services:
+      mysql:
+        image: mysql:8.4.13
+        env:
+          MYSQL_ROOT_PASSWORD: ci-isolated-root-only
+          MYSQL_DATABASE: water_leak_foundation_test
+          MYSQL_USER: foundation_test
+          # Ephemeral CI database only; never a deployment credential.
+          MYSQL_PASSWORD: ci-isolated-foundation-only
+        ports: ['33316:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      MYSQL_TEST_URL: jdbc:mysql://127.0.0.1:33316/water_leak_foundation_test
+      MYSQL_TEST_USERNAME: foundation_test
+      MYSQL_TEST_PASSWORD: ci-isolated-foundation-only
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17.0.21+9'
+      - name: Application integration and contracts
+        run: sh mvnw -B -ntp -Pmysql-it verify
+      - name: Simulator and source checks
+        run: |
+          python3 -m unittest discover -s simulator
+          for file in src/main/resources/static/assets/*.js; do node --input-type=module --check < "$file"; done
+      - name: Install browser test tools
+        run: |
+          python3 -m venv /tmp/waterline-browser-tests
+          /tmp/waterline-browser-tests/bin/pip install playwright==1.64.1 PyYAML==6.0.3
+          /tmp/waterline-browser-tests/bin/playwright install --with-deps chromium
+      - name: Contract and asset drift checks
+        run: /tmp/waterline-browser-tests/bin/python scripts/check_contract.py
+      - name: Isolated backup and restore
+        env:
+          MYSQL_SERVICE_ID: ${{ job.services.mysql.id }}
+          RESTORE_DATABASE: water_leak_restore_test
+        run: sh tests/backup_restore.sh
+      - name: Database outage leaves liveness up and readiness down
+        env:
+          DB_URL: ${{ env.MYSQL_TEST_URL }}
+          DB_USERNAME: ${{ env.MYSQL_TEST_USERNAME }}
+          DB_PASSWORD: ${{ env.MYSQL_TEST_PASSWORD }}
+          MYSQL_SERVICE_ID: ${{ job.services.mysql.id }}
+        run: |
+          java -jar target/water-leak-detection-0.1.0-SNAPSHOT.jar > foundation-app.log 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          ready=false
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8080/actuator/health/readiness > /dev/null; then ready=true; break; fi
+            sleep 1
+          done
+          test "$ready" = true
+          /tmp/waterline-browser-tests/bin/python tests/browser_smoke.py
+          docker stop "$MYSQL_SERVICE_ID"
+          test "$(curl -sS -o /tmp/readiness.json -w '%{http_code}' http://127.0.0.1:8080/actuator/health/readiness)" = 503
+          test "$(curl -sS -o /tmp/liveness.json -w '%{http_code}' http://127.0.0.1:8080/actuator/health/liveness)" = 200
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: waterline-software-and-verification
+          path: |
+            target/water-leak-detection-0.1.0-SNAPSHOT.jar
+            docs/runbook.md
+            docs/vscode-localhost.md
+            docs/system-guide.md
+            docs/verification-software.md
+            target/browser-evidence/
+            target/failsafe-reports/*.xml
+            target/surefire-reports/*.xml
+            target/restore-test.sha256
+            foundation-app.log
+          retention-days: 7
+  windows-build:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17.0.20+8'
+      - name: PowerShell wrapper, Java unit tests and simulator
+        shell: pwsh
+        run: |
+          .\mvnw.cmd -B -ntp test
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python -m unittest discover -s simulator
+          exit $LASTEXITCODE
+      - name: Windows PowerShell 5.1 local launcher checks
+        shell: pwsh
+        run: |
+          powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\tests\launcher_checks.ps1
+          exit $LASTEXITCODE

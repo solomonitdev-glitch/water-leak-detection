@@ -1,0 +1,33 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Waterline: check Java setup (Windows)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "RemoteSigned", "-File", "${workspaceFolder}/scripts/start-local.ps1", "-CheckOnly"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Waterline: first start (Windows)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "RemoteSigned", "-File", "${workspaceFolder}/scripts/start-local.ps1", "-FirstRun"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Waterline: start (Windows)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "RemoteSigned", "-File", "${workspaceFolder}/scripts/start-local.ps1"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Waterline: simulate recovery (Windows)",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": ["-NoProfile", "-ExecutionPolicy", "RemoteSigned", "-File", "${workspaceFolder}/scripts/start-simulator.ps1", "-DeviceId", "lab-simulator"],
+      "problemMatcher": []
+    }
+  ]
+}

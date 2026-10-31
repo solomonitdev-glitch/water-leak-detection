@@ -77,3 +77,26 @@ Approved network execution returned CONNECT 403 for the following required pages
 - `devguide.python.org` / `docs.python.org`: official Python lifecycle/library support evidence.
 
 Narrow domain additions for these eight hosts, plus `api.github.com` for PR creation, were saved in the current environment configuration draft. Saving a draft does not apply or publish policy. Review/save and publish the changes in environment settings to activate them; the assistant has not published anything. Retest only after a meaningful policy change. Once permitted, finish exact MySQL patch and lifecycle/compatibility checks, approve or replace backend candidates with evidence, and validate distribution checksums before use. Do not generate a build or start Task 001 until its explicit request and remaining gates.
+
+
+## Takeover review — 2026-10-30
+
+This section updates the historical blocked rows above; it does not certify unrun integrations.
+
+| Component | Fixed baseline and evidence | Status |
+| --- | --- | --- |
+| Java | Temurin 17.0.21+9, official release archive SHA256 matched; [Adoptium support](https://adoptium.net/support) | Verified installed toolchain |
+| Spring Boot | 4.1.2; official [requirements](https://docs.spring.io/spring-boot/4.1/system-requirements.html): Java 17+, Maven 3.6.3+; [support policy](https://github.com/spring-projects/spring-boot/wiki/Supported-Versions) lists 4.1 active | Verified; source compiles |
+| Maven / Wrapper | 3.9.16 / 3.3.4 only-script; official [Maven download](https://maven.apache.org/download.cgi), [wrapper](https://maven.apache.org/tools/wrapper/); Central ZIP SHA512 matched and SHA256 frozen in wrapper properties | Verified generated and packaged |
+| MySQL | 8.4.13 LTS, official [release notes](https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13.html) and [official image](https://hub.docker.com/_/mysql); binary version and initialization succeeded | Runtime checks passed in CI run 41022064103 |
+| Connector/J | 9.7.0 from Boot BOM; [Oracle compatibility](https://docs.oracle.com/cd/E17952_01/connector-j-en/connector-j-versions.html) supports MySQL 8.0+ and JRE 8+ | Official compatibility verified; runtime checks passed in CI |
+| Flyway | 12.4.0 core/mysql from Boot BOM; [Redgate MySQL](https://documentation.red-gate.com/flyway/reference/database-driver-reference/mysql) verifies 5.7, 8.0, 9.4, not explicitly 8.4 | Actual 8.4.13 migration/validation/restart tests passed in CI; no vendor-certification claim |
+| CI | Official [checkout](https://github.com/actions/checkout) v6 and [setup-java](https://github.com/actions/setup-java) v5 on Ubuntu 24.04, official mysql:8.4.13 service | PASS: CI run 41022064103 |
+
+Boot BOM resolved Framework 7.0.10, Flyway 12.4.0 and Connector/J 9.7.0 in this build. No transitive overrides added. Browser assets are not introduced by foundation. The inherited proxy and TLS trust were retained; private proxy settings and downloaded runtime tools remain outside Git.
+
+### Additional verification tools and platform evidence
+
+Playwright Python 1.64.1 (official PyPI release and Microsoft documentation, checked 2026-10-30; Python >=3.10) is isolated CI tooling, not an application dependency. PyYAML 6.0.3 checks contract metadata and documentation links. Google Java Format 1.24.0 ran under Java 17 after its Maven Central artifact checksum matched; it reformats source only and is not required at runtime. Official actions/upload-artifact v7 retains CI evidence for seven days.
+
+Windows setup-java did not list Temurin 17.0.21+9 for that platform. Its observed available list includes **17.0.20+8**, so Windows wrapper/unit verification uses that exact Java-17 toolchain; Linux/MySQL acceptance retains 17.0.21+9. This records platform-specific test evidence, not a recommendation to freeze security patches indefinitely. Windows MySQL runtime acceptance remains separate.

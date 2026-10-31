@@ -1,5 +1,13 @@
 # Setup and operations
 
+## Current executable software
+
+Use the [runbook](runbook.md) for first-admin bootstrap, MySQL setup, simulator/device configuration, demonstration, private Telegram settings, tests and backup/restore. [System guide](system-guide.md) explains connections; [verification](verification-software.md) distinguishes CI acceptance from user-machine/hardware checks. The scheduler uses separate capacity so provider waits do not hold the freshness/session schedules.
+
+## Historical onboarding and planned operating detail
+
+The following records the earlier documentation-stage state and its operating decisions; references to absent application files describe that earlier point, not today's checkout.
+
 ## Current repository
 
 Documentation only. No pom.xml, wrapper, migrations, application, simulator or runnable dashboard exists. Git/Python 3 support document inspection; PyYAML/jsonschema were available for task 000 checks. Use existing /workspace/water-leak-detection checkout in this isolated environment; do not create a worktree unless explicitly requested. Read AGENTS.md and accepted ADRs. Do not treat future commands as tested startup steps.
@@ -31,3 +39,8 @@ Minimal liveness; readiness requires DB connection and schema validation, never 
 Future backup procedure: use mysqldump with a secure option-file path/interactive credential mechanism (never password on command line), --single-transaction --routines --triggers for the chosen development database; retain encrypted backup outside repository. Restore with mysql into a newly created dedicated restore database using a least-privilege restore account. Guard target name/host against development/production databases before any destructive step. Verify counts, foreign keys, configuration references and representative history; record timestamp/checksum and restore evidence. This procedure is a plan, not a completed backup test.
 
 Troubleshoot in order: service logs → exact runtime/pins → schema/readiness → authentication/CSRF → source/time quality → outbox status. Never fix unavailable DB by disabling Flyway/validation, missing data by zero-fill, or proxy/TLS issues by bypassing verification. Bound list/history/export sizes as in detection/API docs; no retention deletion until reviewed policy exists.
+
+
+## Implemented foundation instructions
+
+Use [foundation quickstart](foundation-quickstart.md) for the current executable slice and [verification record](verification-001.md) for test limits. Earlier full-product procedures are planned specifications, not completed features.
