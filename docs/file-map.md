@@ -1,5 +1,16 @@
 # Current file map
 
+## Student preparation materials
+
+| File | Responsibility |
+| --- | --- |
+| docs/student-sdlc-report.md | Academic chapters, SDLC deliverables and physical-evaluation template |
+| docs/defence-handbook.md | Presentation, localhost demonstration, code trace and rehearsal |
+| docs/contributions.md | Accurate ownership/assistance and personal practical-work log |
+| docs/defence-verification.md | Original archive identity, current checks and pending external acceptance |
+
+## Existing implementation map
+
 Only files below exist in this baseline. Application paths in the historical blueprint are proposals, not generated files.
 
 | File | Responsibility |

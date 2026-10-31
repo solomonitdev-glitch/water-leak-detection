@@ -1,6 +1,6 @@
 # Test plan and traceability
 
-All tests below are PLANNED, not implemented or passed. Documentation checks and their actual outcomes are recorded in [progress](progress.md). Unit fixtures use independent expected values; integration must use dedicated MySQL 8.4, not H2 as compatibility evidence. No physical accuracy claim follows from simulator results.
+The catalogue below defines acceptance objectives. Implemented checks and observed results are mapped in [requirements implementation](requirements-implementation.md), [software verification](verification-software.md) and [current preparation checks](defence-verification.md); a catalogue row alone is not proof that every listed case has been executed. Unit fixtures use independent expected values; integration uses dedicated MySQL 8.4, not H2 as compatibility evidence. No physical accuracy claim follows from simulator results.
 
 | Test ID | Requirement(s) | Acceptance scenario / oracle |
 |---|---|---|

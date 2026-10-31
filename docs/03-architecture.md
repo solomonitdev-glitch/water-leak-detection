@@ -1,6 +1,6 @@
 # Architecture and telemetry processing
 
-Single Spring Boot modular monolith, same-origin static UI and REST/STOMP, private MySQL. Separate stateless device authentication from session/CSRF browser security. Controllers validate/map; services own transactions; pure calculators own mathematics; repositories persist; DTOs isolate entities; browser renders backend results. No speculative package trees are created in task 000.
+Single Spring Boot modular monolith, same-origin static UI and REST/STOMP, private MySQL. Separate stateless device authentication from session/CSRF browser security. Controllers validate/map; services own transactions; pure calculators own mathematics; JDBC services persist domain records with explicit locking; DTOs isolate storage from clients; browser renders backend results. The foundation JPA metadata mapping provides schema validation. See the system guide and file map for actual module locations.
 
 ## Data and trust boundaries
 

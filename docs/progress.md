@@ -1,5 +1,11 @@
 # Progress
 
+## Student preparation — 2026-10-31
+
+Original implementation d6f6d7a and eight Notion page exports were archived in Water Vibes before changes. The README now leads with installation, ownership, scope and evidence. Added an implementation-grounded [SDLC report](student-sdlc-report.md), [defence handbook](defence-handbook.md), accurate [contribution statement](contributions.md) and [preparation verification](defence-verification.md). Corrected obsolete current-status and one-sensor statements. Runtime code and dependency pins are unchanged. Historical entries below remain chronological evidence.
+
+Local simulator and original contract/assets checks passed. Fresh local Maven verification is network-blocked; updated-revision runtime checks are tracked by PR #3. Actual laptop, physical calibration and live Telegram acceptance remain pending.
+
 ## Current software handover — 2026-10-30
 
 The laboratory software is implemented and its automated acceptance run is green: [run 41033256057](https://github.com/solomonitdev-glitch/water-leak-detection/actions/runs/41033256057), code commit `39e9421`. Eleven Java unit tests, four real-MySQL integration tests, two simulator tests, browser/STOMP/five-session delivery, responsive navigation, keyboard smoke, asset/contract checks, isolated restore and database-outage probes passed; Windows wrapper/unit verification also passed. No tests were silently skipped in the selected suites.
