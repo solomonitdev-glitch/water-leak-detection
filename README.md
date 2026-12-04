@@ -1,51 +1,61 @@
 # Smart Water Distribution Leak Detection System Using IoT
 
-**Student / project owner: Solomon Wahinya — Diploma in Information Technology, Kabarak University.**
+**Project owner:** Solomon Wahinya  
+**Programme:** Diploma in Information Technology, Kabarak University
 
-A laboratory application that compares paired inlet/outlet flow, estimates signed unaccounted volume, records sustained suspected water loss, and displays live and historical results. Spring Boot serves the dashboard/API; MySQL retains measurements and alerts. A Python simulator supports repeatable software demonstrations.
+A laboratory-scale, IoT-compatible water-loss monitoring prototype. The software compares paired inlet/outlet pulse intervals, calculates traceable flow and signed volume differences, records sustained suspected-loss events, and presents live and historical results. The backend is Java 17 / Spring Boot with MySQL persistence; the browser dashboard is served by the same application. A Python simulator supports repeatable software demonstrations.
 
-## Download and run
+## Repository layout
 
-Runnable source: **implementation/software-foundation**. The default main branch remains the original documentation baseline while the implementation pull request is under review.
+- `src/` — Spring Boot application, database migrations, dashboard and automated tests.
+- `simulator/` — deterministic synthetic telemetry simulator and unit tests.
+- `scripts/` — Windows PowerShell launchers and contract checks.
+- `docs/` — requirements, architecture, API, database, setup, runbook, verification and defence material.
+- `pom.xml`, `mvnw`, `mvnw.cmd` — Maven build and wrappers.
 
-```powershell
-git clone --branch implementation/software-foundation --single-branch https://github.com/solomonitdev-glitch/water-leak-detection.git
-cd water-leak-detection
-code .
-```
+## Run locally on Windows
 
-For a ZIP: select that branch on GitHub → Code → Download ZIP → right-click ZIP → Extract All → open the extracted folder containing pom.xml in VS Code.
-
-Follow the [Windows installation and localhost guide](docs/vscode-localhost.md) in order. It covers prerequisites, the dedicated MySQL account/database, first login, simulator registration, synthetic calibration and troubleshooting.
-
-After database setup, first start from the VS Code PowerShell terminal:
+1. Install JDK 17 and MySQL 8.4.
+2. Follow [Windows setup and localhost guide](docs/vscode-localhost.md) for the database, private credentials, first-run setup and simulator registration.
+3. Open the project root (the folder containing `pom.xml`) in VS Code.
+4. In PowerShell, start the application:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\start-local.ps1 -FirstRun
 ```
 
-Wait for Started WaterLeakApplication, then open **http://127.0.0.1:8080/**. The launcher privately prompts for database and first dashboard passwords. There is no default dashboard password. Subsequent starts omit -FirstRun. No separate frontend server is required.
+Use `-FirstRun` only for initial setup. The launcher prompts privately for secrets; do not commit credentials. Open **http://127.0.0.1:8080/** after the application reports that it has started.
 
-## Study and presentation
+5. In a second terminal, start the simulator using the registered simulator device and its private key:
 
-| Need | Guide |
-| --- | --- |
-| Academic report and development process | [SDLC report](docs/student-sdlc-report.md) |
-| Demonstration, source walkthrough and questions | [Defence handbook](docs/defence-handbook.md) |
-| Install, unzip, open VS Code and launch | [Windows setup](docs/vscode-localhost.md) |
-| Operate, back up and restore | [Runbook](docs/runbook.md) |
-| Modules and data flow | [System guide](docs/system-guide.md), [file map](docs/file-map.md) |
-| Requirements, design and database | [Requirements](docs/02-requirements.md), [architecture](docs/03-architecture.md), [database](docs/04-database.md) |
-| Actual API and detector | [OpenAPI](docs/05-api.yaml), [detection](docs/06-detection-logic.md) |
-| Evidence and remaining work | [Traceability](docs/requirements-implementation.md), [preparation checks](docs/defence-verification.md), [limitations](docs/known-limitations.md) |
-| Project credit and assistance | [Contributions](docs/contributions.md) |
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\start-simulator.ps1 -DeviceId lab-simulator
+```
 
-## Verification and limits
+The dashboard labels synthetic readings as simulation. Do not present simulator output as physical sensor evidence.
 
-The archived software revision d6f6d7a passed [GitHub run 25](https://github.com/solomonitdev-glitch/water-leak-detection/actions/runs/41067356819): Linux/MySQL, Windows build/launcher, simulator, browser/live, contract/assets, restore and outage checks. Later revisions require their own checks.
+## Start with these documents
 
-Implemented software includes roles, device keys, paired ingestion, signed calculations, durable detection/alerts, live charts, history/CSV, experiments and notification jobs. The intended physical setup is ESP32 plus two YF-S201 half-inch sensors. Firmware, safe wiring, calibration and physical trials remain unverified. Actual laptop installation and live Telegram delivery require separate acceptance. Simulation remains visibly labelled.
+- [Project definition](docs/01-project-definition.md)
+- [Requirements](docs/02-requirements.md)
+- [Architecture](docs/03-architecture.md)
+- [Database design](docs/04-database.md)
+- [OpenAPI contract](docs/05-api.yaml)
+- [Detection logic](docs/06-detection-logic.md)
+- [Windows setup](docs/vscode-localhost.md)
+- [Runbook](docs/runbook.md)
+- [Software verification](docs/verification-software.md)
+- [Known limitations](docs/known-limitations.md)
+- [Defence handbook](docs/defence-handbook.md)
 
-Scope: one laboratory section; no pressure sensing, ML, exact leak location or automatic control. Flow imbalance indicates suspected water loss, not conclusive leakage.
+## Scope and evidence
 
-The original source and eight Notion page exports were preserved in **Water Vibes** before preparation. Historical decisions and development records remain available; third-party licences remain with browser assets.
+The current software baseline includes authenticated device ingestion, source separation, persistent telemetry and results, detection/alerts, a live dashboard, historical reports and a simulator. See [software verification](docs/verification-software.md) for the exact automated evidence and [known limitations](docs/known-limitations.md) for outstanding work.
+
+The intended physical setup is an ESP32 with two YF-S201 flow sensors. Board-specific firmware, safe signal conditioning, physical sensor calibration and controlled hydraulic trials remain unverified. Flow imbalance indicates suspected water loss; it does not prove a leak or locate it precisely. Pressure sensing, machine learning, automatic valve/pump control and municipal deployment are outside this prototype's scope.
+
+**Academic report alignment:** the separately supplied Word report contains some earlier implementation details (including an ESP32 firmware file and API descriptions) that do not match this repository revision. It must be reconciled against the current code and actual experiments before being represented as a final, code-matched report. Do not claim pending hardware tests as completed.
+
+## Security
+
+Never commit `.env`, database passwords, device keys, Telegram tokens or private configuration. Use `.env.example` only as a template. Review the Git history before publishing any future secrets; deleting a secret from the latest tree does not remove it from history.
